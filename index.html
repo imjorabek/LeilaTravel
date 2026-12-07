@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leila Travel — Sayohat va turizm xizmatlari</title>
+<meta name="description" content="Leila Travel: aviabilet, mehmonxona, viza, tayyor tur paketlar va sayohat sugʻurtasi bir joyda. Flights, hotels, visas and tours in one place.">
+<meta property="og:title" content="Leila Travel — Travel & Tourism">
+<meta property="og:description" content="Book flights, hotels and tours to 120+ destinations.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0e14">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fbfcfe;--surf:#fff;--tx:#14213d;--mut:#667085;--bd:#e6eaf2;--ac:#ff6b4a;--ac2:#14b8a6;--soft:#fff1ed;--sh:0 8px 30px rgba(20,33,61,.08);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surf:#161e33;--tx:#eef2fb;--mut:#9aa6c1;--bd:#263150;--soft:#2a1d1b;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--surf:#161e33;--tx:#eef2fb;--mut:#9aa6c1;--bd:#263150;--soft:#2a1d1b;--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;transition:background .3s,color .3s}
+button,input,select{font:inherit;color:inherit}
+.hide{display:none!important}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+.btn{background:var(--ac);color:#fff;border:0;padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px);opacity:.92}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.full{width:100%}
+.logo{font-weight:800;font-size:22px;display:flex;gap:8px;align-items:center}
+.logo i{font-style:normal;background:var(--ac);color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+/* AUTH */
+#auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.side{background:linear-gradient(145deg,#ff8a5c,#ff6b4a 45%,#14b8a6);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.side h1{font-size:clamp(30px,4vw,46px);margin:18px 0 12px}
+.side p{opacity:.92;max-width:420px}
+.side ul{list-style:none;padding:0;display:grid;gap:10px;margin-top:24px}
+.panel{display:grid;place-items:center;padding:32px 20px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);padding:32px;width:100%;max-width:420px}
+.card h2{font-size:26px;margin-bottom:4px}
+.card .sub{color:var(--mut);margin-bottom:20px}
+.tabs{display:flex;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--surf);color:var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);outline:0}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(255,107,74,.15)}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;font-weight:600;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 18px;font-size:14px}
+.msg{font-size:14px;margin-top:12px;min-height:20px;color:#e5484d}
+.msg.ok{color:var(--ac2)}
+/* APP */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:12px 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header .sp{flex:1}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--surf);cursor:pointer;font-size:18px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--ac2);color:#fff;font-weight:700;border:0;cursor:pointer}
+nav.top{display:flex;gap:4px}
+nav.top button,.drawer button.nv{border:0;background:transparent;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}
+nav.top button.on,.drawer button.nv.on{background:var(--soft);color:var(--ac)}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--surf);border-right:1px solid var(--bd);z-index:50;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;transform:translateX(-100%);transition:transform .3s;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.drawer.open{transform:none}
+.drawer button.nv{text-align:left;font-size:16px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.page{display:none}.page.on{display:block;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{background:linear-gradient(135deg,var(--soft),var(--surf));border:1px solid var(--bd);border-radius:24px;padding:clamp(24px,5vw,56px)}
+.hero h1{font-size:clamp(28px,5vw,48px);max-width:640px}
+.hero p{color:var(--mut);margin:12px 0 22px;max-width:560px}
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--surf);border:1px solid var(--bd);padding:12px;border-radius:16px;box-shadow:var(--sh)}
+.search input,.search select{background:var(--bg)}
+h2.t{font-size:26px;margin:36px 0 6px}
+.lead{color:var(--mut);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dest,.svc{background:var(--surf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.dest:hover,.svc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.dest .pic{height:120px;display:grid;place-items:center;font-size:48px}
+.dest .in{padding:14px 16px}.dest small{color:var(--mut)}
+.dest b.pr{color:var(--ac);float:right}
+.svc{padding:22px}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.svc p{color:var(--mut);font-size:15px;margin:6px 0 10px}
+.svc ul{padding-left:18px;font-size:14px;color:var(--mut)}
+.svc .pp{margin-top:12px;font-weight:700;color:var(--ac2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+.stats div{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:16px;text-align:center}
+.stats b{display:block;font-size:26px;color:var(--ac)}
+.stats span{color:var(--mut);font-size:14px}
+.box{background:var(--surf);border:1px solid var(--bd);border-radius:20px;padding:24px;max-width:620px;margin-bottom:16px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.set:last-child{border:0}.set small{display:block;color:var(--mut)}
+.seg{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 12px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--ac);color:#fff}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:1;padding:0}
+.sw span{position:absolute;inset:0;background:var(--bd);border-radius:20px;transition:.2s}
+.sw span::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.sw input:checked+span{background:var(--ac2)}.sw input:checked+span::after{left:23px}
+.prof{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.prof .av{width:72px;height:72px;font-size:28px;cursor:default}
+footer{border-top:1px solid var(--bd);color:var(--mut);text-align:center;padding:24px;font-size:14px}
+@media(max-width:800px){#auth{grid-template-columns:1fr}.side{display:none}nav.top{display:none}}
+@media(min-width:801px){.menu-b{display:none}}
+.lg{width:auto;max-width:120px;height:42px;padding:0 10px;border-radius:12px;cursor:pointer}
+.panel{position:relative}.lgx{position:absolute;top:16px;right:16px}
+.dest .pic{display:block;height:150px;padding:0;overflow:hidden}
+.dest .pic svg{width:100%;height:100%;display:block;transition:transform .6s}
+.dest:hover .pic svg{transform:scale(1.07)}
+[dir=rtl] .lgx{right:auto;left:16px}
+[dir=rtl] .drawer{left:auto;right:0;border-right:0;border-left:1px solid var(--bd);transform:translateX(100%)}
+[dir=rtl] .drawer.open{transform:none}
+[dir=rtl] .drawer button.nv{text-align:right}
+[dir=rtl] .dest b.pr{float:left}
+@media(max-width:480px){.logo{font-size:18px}.logo i{width:30px;height:30px}.lg{max-width:100px}}
+textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);outline:0;resize:vertical;min-height:100px}
+@media(min-width:801px){.menu-b{display:block}}
+.filters{display:grid;grid-template-columns:2fr 1.2fr 1.4fr;gap:12px;align-items:center;margin:8px 0 18px}
+.filters label{font-size:14px;color:var(--mut);display:block}
+.filters input[type=range]{padding:0;accent-color:var(--ac)}
+@media(max-width:700px){.filters{grid-template-columns:1fr}}
+.dest{position:relative;cursor:pointer}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:17px;z-index:2}
+[dir=rtl] .heart{right:auto;left:10px}
+.big{height:260px;border-radius:22px;overflow:hidden;margin:16px 0}.big svg{width:100%;height:100%;display:block}
+.dtop{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.dtop h2{font-size:32px}.mut{color:var(--mut)}.dp b{font-size:28px;color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.chips span{background:var(--soft);color:var(--ac);padding:7px 14px;border-radius:20px;font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.two .box{margin:0;max-width:none}
+.two ul{padding-left:20px;color:var(--mut);margin-top:6px}
+.tot{border-top:1px dashed var(--bd);margin:16px 0;padding-top:12px;display:grid;gap:6px}.tot div{display:flex;justify-content:space-between}.tot .gt{font-size:20px;font-weight:800;color:var(--ac)}
+.bsm{display:flex;gap:14px;align-items:center}.tp{width:84px;height:60px;border-radius:12px;overflow:hidden;flex:none}.tp svg{width:100%;height:100%;display:block}
+.trip{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}.trip:last-child{border:0}.trip>div:nth-child(2){flex:1}.trip small{color:var(--mut)}
+.bd{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#d9f5f1;color:#0f8f81;display:inline-block}.bd.x{background:#fde4e4;color:#c0392b}
+.promo{border:2px dashed var(--ac)}
+.promo code{display:inline-block;margin-top:10px;background:var(--soft);color:var(--ac);padding:6px 12px;border-radius:10px;font-weight:800;letter-spacing:.06em}
+.stars{color:#f5a623;letter-spacing:2px}
+.rv{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:20px}.rv p{margin:8px 0 10px}.rv small{color:var(--mut)}
+details{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin-bottom:10px;max-width:760px}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:8px}
+.nl{background:linear-gradient(135deg,#ff8a5c,#ff6b4a 50%,#14b8a6);color:#fff;border-radius:24px;padding:32px;margin-top:36px;display:grid;gap:12px}.nl h2{font-size:26px}.nl .f{display:flex;gap:10px;flex-wrap:wrap}.nl input{flex:1;min-width:200px;border:0;color:#14213d;background:#fff}.nl .btn{background:#14213d}
+.arow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap;font-size:14px}.arow input{width:110px;padding:8px}.arow .n{flex:1;min-width:120px}
+.sm{padding:8px 12px;font-size:13px;border-radius:10px}.btn.red{background:#e5484d}
+.chrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root{--bg:#faf7f2;--surf:#fff;--tx:#16130f;--mut:#6f675c;--bd:#e8dfd0;--ac:#b8862f;--ac2:#2f4a6b;--soft:#f6efe0;--sh:0 18px 50px rgba(40,28,8,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b0e;--surf:#14161b;--tx:#f4efe6;--mut:#a79f90;--bd:#2a2820;--ac:#d6aa52;--ac2:#8fb0d6;--soft:#1f1a10;--sh:0 18px 50px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0a0b0e;--surf:#14161b;--tx:#f4efe6;--mut:#a79f90;--bd:#2a2820;--ac:#d6aa52;--ac2:#8fb0d6;--soft:#1f1a10;--sh:0 18px 50px rgba(0,0,0,.6)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo,.stats b,.dp b,.dtop h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:0}
+.btn{background:linear-gradient(135deg,#e2bd6a,#b8862f 55%,#8c6420);color:#1a1205;border-radius:999px;padding:13px 28px;letter-spacing:.05em;font-weight:700;box-shadow:0 10px 26px rgba(184,134,47,.32)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ac);box-shadow:none}
+.btn.red{background:#c0392b;color:#fff;box-shadow:none}
+.logo i{background:linear-gradient(135deg,#e2bd6a,#8c6420);color:#1a1205;border-radius:50%}
+.av{background:linear-gradient(135deg,#e2bd6a,#8c6420);color:#1a1205}
+.ib,.lg{border-radius:50px}
+.card{border-radius:26px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(184,134,47,.22)}
+.sw input:checked+span{background:var(--ac)}.seg button.on{background:var(--ac);color:#1a1205}
+.drawer{border-radius:0 24px 24px 0}
+.side{background:#0a0b0e;position:relative;overflow:hidden}
+.mos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:3px;opacity:.6}
+.mos img{width:100%;height:100%;object-fit:cover;display:block}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,11,14,.45),rgba(10,11,14,.92));z-index:1}
+.side>*:not(.mos){position:relative;z-index:2}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 0%,rgba(214,170,82,.22),transparent 55%),linear-gradient(135deg,#0b0e14,#1a2231);border:1px solid rgba(214,170,82,.4);border-radius:30px;color:#f4efe6;padding:clamp(28px,5vw,64px)}
+.hero>*:not(.hph){position:relative;z-index:2}
+.hero h1{font-size:clamp(30px,4.6vw,54px);max-width:56%}
+.hero h1::before{content:"LEILA TRAVEL";display:block;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;color:#d6aa52;margin-bottom:16px}
+.hero p{color:#cfc7b6;max-width:50%}
+.hero .search{max-width:min(640px,54%);background:var(--surf);color:var(--tx);border-color:rgba(214,170,82,.4)}
+.hero .msg.ok{color:#e2bd6a}
+.hph{position:absolute;top:0;right:0;bottom:0;width:44%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:26px 10px;padding:22px 16px;z-index:1}
+.hph img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid rgba(214,170,82,.55);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.hph img:nth-child(odd){transform:translateY(-10px)}.hph img:nth-child(even){transform:translateY(18px)}
+[dir=rtl] .hph{right:auto;left:0}
+@media(max-width:800px){.hph{display:none}.hero h1,.hero p,.hero .search{max-width:100%}}
+h2.t{font-size:30px}h2.t::after{content:"";display:block;width:52px;height:2px;background:var(--ac);margin-top:10px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.dest{border-radius:22px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.dest:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 24px 50px rgba(0,0,0,.2)}
+.dest .pic{height:200px;position:relative}
+.dest .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.38));pointer-events:none}
+.dest .pic img,.big img,.tp img{width:100%;height:100%;object-fit:cover;display:block}
+.dest .pic img{transition:transform .8s}.dest:hover .pic img{transform:scale(1.08)}
+.dest .in{padding:16px 18px}
+.dest .in>b:nth-of-type(2){font-family:"Playfair Display",Georgia,serif;font-size:19px}
+.dest b.pr{color:var(--ac)}
+.stats div,.svc,.rv,.box{border-radius:22px}
+.stats b{color:var(--ac)}.svc .ic{border-radius:50%}
+.nl{background:linear-gradient(135deg,#0b0e14,#1a2231);border:1px solid rgba(214,170,82,.4)}.nl h2{color:#e2bd6a}
+.nl .btn{background:linear-gradient(135deg,#e2bd6a,#b8862f 55%,#8c6420);color:#1a1205}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth">
+  <div class="side"><div class="mos" id="mos"></div>
+    <div class="logo"><i>✈</i> Leila Travel</div>
+    <div>
+      <h1>Dunyoni birga kashf qilamiz</h1>
+      <p>Aviabilet, mehmonxona, viza va tayyor sayohat paketlari — barchasi bitta qulay platformada.</p>
+      <ul><li>✓ 120+ yoʻnalish</li><li>✓ 24/7 qoʻllab-quvvatlash</li><li>✓ Xavfsiz toʻlov va kafolat</li></ul>
+    </div>
+    <small>© 2026 Leila Travel</small>
+  </div>
+  <div class="panel"><select class="lg lgx" aria-label="Til"><option value="uz">Oʻzbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ar">العربية</option></select><div class="card">
+    <div class="tabs" id="tabs"><button class="on" data-f="login">Kirish</button><button data-f="reg">Roʻyxatdan oʻtish</button></div>
+
+    <form id="login">
+      <h2>Xush kelibsiz!</h2><p class="sub">Hisobingizga kiring</p>
+      <label for="le">Elektron pochta</label><input id="le" type="email" placeholder="siz@pochta.uz" required>
+      <label for="lp">Parol</label><input id="lp" type="password" placeholder="••••••••" required>
+      <div class="row"><label style="margin:0;font-weight:400"><input type="checkbox" id="rem" style="width:auto"> Eslab qolish</label><button type="button" class="link" data-f="rec">Parolni unutdingizmi?</button></div>
+      <button class="btn full">Kirish</button><div class="msg" id="lm"></div>
+    </form>
+
+    <form id="reg" class="hide">
+      <h2>Hisob yaratish</h2><p class="sub">Bir daqiqada roʻyxatdan oʻting</p>
+      <label for="rn">Ism va familiya</label><input id="rn" placeholder="Aziz Karimov" required>
+      <label for="re">Elektron pochta</label><input id="re" type="email" placeholder="siz@pochta.uz" required>
+      <label for="rp">Parol (kamida 6 belgi)</label><input id="rp" type="password" minlength="6" required>
+      <label for="rp2">Parolni tasdiqlang</label><input id="rp2" type="password" required>
+      <div style="height:18px"></div>
+      <button class="btn full">Roʻyxatdan oʻtish</button><div class="msg" id="rm"></div>
+    </form>
+
+    <form id="rec" class="hide">
+      <h2>Parolni tiklash</h2><p class="sub" id="rcs">Pochtangizni kiriting, tiklash qadamlarini koʻrsatamiz</p>
+      <div id="rc1"><label for="ce">Elektron pochta</label><input id="ce" type="email" required>
+      <div style="height:18px"></div><button class="btn full">Davom etish</button></div>
+      <div id="rc2" class="hide"><label for="cp">Yangi parol</label><input id="cp" type="password" minlength="6">
+      <div style="height:18px"></div><button class="btn full">Parolni saqlash</button></div>
+      <div class="msg" id="cm"></div>
+      <div style="margin-top:14px"><button type="button" class="link" data-f="login">← Kirishga qaytish</button></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hide">
+  <div class="scrim hide" id="scrim"></div>
+  <aside class="drawer" id="drawer">
+    <div class="logo" style="margin-bottom:16px"><i>✈</i> Leila Travel</div>
+    <button class="nv" data-p="home">🏠 Bosh sahifa</button>
+    <button class="nv" data-p="services">🧳 Xizmatlar</button>
+    <button class="nv" data-p="profile">👤 Profil</button>
+    <button class="nv" data-p="fav">❤️ Sevimlilar</button>
+    <button class="nv" data-p="settings">⚙️ Sozlamalar</button>
+    <button class="nv" data-p="faq">❓ Savol-javob</button>
+    <button class="nv" data-p="contact">💬 Aloqa</button>
+    <button class="nv" data-p="admin">🛠️ Admin panel</button>
+    <div style="flex:1"></div>
+    <button class="nv" id="lo1">🚪 Chiqish</button>
+  </aside>
+  <header>
+    <button class="ib menu-b" id="menuB" aria-label="Menyu">☰</button>
+    <div class="logo"><i>✈</i> Leila Travel</div>
+    <nav class="top">
+      <button data-p="home">Bosh sahifa</button><button data-p="services">Xizmatlar</button><button data-p="settings">Sozlamalar</button>
+    </nav>
+    <div class="sp"></div>
+    <select class="lg" aria-label="Til"><option value="uz">Oʻzbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ar">العربية</option></select>
+    <button class="ib" id="thB" aria-label="Kun/Tun rejimi">🌙</button>
+    <button class="av" id="avB" data-p="profile" aria-label="Profil">A</button>
+  </header>
+
+  <main>
+    <section class="page" id="p-home">
+      <div class="hero"><div class="hph" id="hph"></div>
+        <h1 id="hi">Keyingi sarguzashtingizni tanlang</h1>
+        <p>Eng yaxshi narxlar, ishonchli hamkorlar va moslashuvchan rejalar bilan orzuingizdagi sayohatni bugun rejalashtiring.</p>
+        <div class="search">
+          <select id="sf"><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option></select>
+          <select id="st"><option>Istanbul</option><option>Dubay</option><option>Tbilisi</option><option>Bali</option></select>
+          <input type="date" id="sd" aria-label="Sana">
+          <button class="btn" id="sb">Qidirish</button>
+        </div>
+        <div class="msg ok" id="sm"></div>
+      </div>
+      <h2 class="t">Ommabop yoʻnalishlar</h2><p class="lead">Joriy mavsum uchun eng koʻp tanlanganlar</p>
+      <div class="filters"><input id="q" placeholder="Shahar yoki mamlakat qidirish"><select id="fs"><option value="0">Standart tartib</option><option value="1">Narx: arzondan qimmatga</option><option value="2">Narx: qimmatdan arzonga</option></select><label><span>Maks. narx:</span> <b id="pxv"></b><input type="range" id="px" min="100" max="2000" step="50" value="2000"></label></div>
+      <div class="grid" id="dests"></div><p class="lead hide" id="none">Hech narsa topilmadi</p>
+      <div class="stats"><div><b>120+</b><span>Yoʻnalishlar</span></div><div><b>50 000+</b><span>Mamnun mijozlar</span></div><div><b>300+</b><span>Hamkor mehmonxonalar</span></div><div><b>24/7</b><span>Yordam xizmati</span></div></div>
+      <h2 class="t">Aksiyalar va chegirmalar</h2><p class="lead">Band qilishda promo-kodni kiriting</p><div class="grid" id="promos"></div>
+      <h2 class="t">Mijozlar fikrlari</h2><p class="lead">Mingdan ortiq sayohatchilar bizni tanlagan</p><div class="grid" id="revs"></div>
+      <div class="nl"><h2>Yangiliklarga obuna boʻling</h2><p>Maxsus takliflarni birinchi boʻlib oling</p><div class="f"><input id="ne" type="email" placeholder="Elektron pochtangiz"><button class="btn" id="nb">Obuna boʻlish</button></div><div id="nm"></div></div>
+    </section>
+
+    <section class="page" id="p-services">
+      <h2 class="t" style="margin-top:0">Bizning xizmatlar</h2><p class="lead">Sayohatning har bosqichi uchun toʻliq yechim</p>
+      <div class="grid" id="svcs"></div>
+    </section>
+
+    <section class="page" id="p-profile">
+      <h2 class="t" style="margin-top:0">Profil</h2>
+      <div class="box">
+        <div class="prof"><div class="av" id="pav">A</div><div><h3 id="pn">—</h3><span style="color:var(--mut)" id="pe">—</span></div></div>
+        <label for="fn">Ism va familiya</label><input id="fn">
+        <label for="fp">Telefon</label><input id="fp" type="tel" placeholder="+998 90 123 45 67">
+        <label for="fc">Shahar</label><input id="fc" placeholder="Toshkent">
+        <div style="height:18px"></div><button class="btn" id="ps">Saqlash</button><div class="msg ok" id="pm"></div>
+      </div>
+      <div class="box"><h3>Mening sayohatlarim</h3><div id="tl"></div><p style="color:var(--mut);margin-top:6px" id="tn">Hozircha band qilingan sayohat yoʻq. Bosh sahifadan yoʻnalish tanlang.</p></div>
+    </section>
+
+    <section class="page" id="p-settings">
+      <h2 class="t" style="margin-top:0">Sozlamalar</h2>
+      <div class="box">
+        <div class="set"><div>Koʻrinish<small>Kun, tun yoki qurilma sozlamasi</small></div>
+          <div class="seg" id="seg"><button data-t="light">☀️ Kun</button><button data-t="dark">🌙 Tun</button><button data-t="auto">Avto</button></div></div>
+        <div class="set"><div>Valyuta<small>Narxlar qaysi valyutada koʻrsatiladi</small></div>
+          <select id="cur" style="width:auto"><option value="usd">USD ($)</option><option value="eur">EUR (€)</option><option value="uzs">UZS</option></select></div>
+        <div class="set"><div>Email bildirishnomalar<small>Chegirma va yangiliklar</small></div><label class="sw"><input type="checkbox" id="n1" checked><span></span></label></div>
+        <div class="set"><div>Push bildirishnomalar<small>Band qilish holati haqida</small></div><label class="sw"><input type="checkbox" id="n2"><span></span></label></div>
+      </div>
+      <div class="box"><button class="btn ghost" id="lo2">Hisobdan chiqish</button></div>
+    </section>
+  <section class="page" id="p-dest"><button class="btn ghost" data-p="home">← Orqaga</button><div id="dh"></div><div id="dbody"></div></section>
+
+    <section class="page" id="p-book"><h2 class="t" style="margin-top:0">Band qilish</h2><div class="box" id="bsum"></div>
+      <form class="box" id="bf">
+        <label for="bd">Sayohat sanasi</label><input type="date" id="bd" required>
+        <label for="ba">Kattalar soni</label><input type="number" id="ba" min="1" max="10" value="2">
+        <label for="bt">Paket</label><select id="bt"><option value="1">Standart</option><option value="1.3">Komfort</option><option value="1.7">Premium</option></select>
+        <label for="bp">Promo-kod</label><div style="display:flex;gap:8px"><input id="bp" placeholder="LEILA10"><button type="button" class="btn ghost" id="bpa">Qoʻllash</button></div>
+        <label for="bm">Toʻlov usuli</label><select id="bm"><option value="card">Bank kartasi</option><option value="payme">Payme</option><option value="click">Click</option><option value="cash">Naqd pul (ofisda)</option></select>
+        <div id="cardf"><label for="cnm">Karta egasi</label><input id="cnm" autocomplete="off"><label for="ccn">Karta raqami</label><input id="ccn" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"><div class="chrow"><div><label for="cex">Amal qilish muddati</label><input id="cex" placeholder="MM/YY" maxlength="5" autocomplete="off"></div><div><label for="ccv">CVV</label><input id="ccv" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div></div>
+        <p class="mut" style="font-size:13px;margin-top:10px">Demo rejim: haqiqiy toʻlov amalga oshirilmaydi, karta maʼlumotlari saqlanmaydi.</p>
+        <div class="tot" id="btot"></div><button class="btn full">Band qilishni tasdiqlash</button><div class="msg" id="bmsg"></div>
+      </form></section>
+
+    <section class="page" id="p-fav"><h2 class="t" style="margin-top:0">Sevimlilar</h2><div class="grid" id="favg"></div><p class="lead" id="favn">Hozircha sevimli yoʻnalishlar yoʻq. Yurakcha (♡) bosing.</p></section>
+
+    <section class="page" id="p-faq"><h2 class="t" style="margin-top:0">Savol-javob</h2><p class="lead">Koʻp beriladigan savollar</p><div id="faqs"></div></section>
+
+    <section class="page" id="p-contact"><h2 class="t" style="margin-top:0">Biz bilan bogʻlaning</h2><p class="lead">Savolingiz bormi? Yozing, tez orada javob beramiz.</p>
+      <div class="two" style="max-width:900px"><div class="box"><p style="margin-bottom:10px">📍 Toshkent, Amir Temur 1</p><p style="margin-bottom:10px">📞 +998 71 200 00 00</p><p style="margin-bottom:10px">✉️ info@leilatravel.uz</p><p style="margin-bottom:10px">💬 Telegram: @leilatravel</p><p>🕘 09:00–21:00</p></div>
+      <form class="box" id="kf"><label for="kn">Ismingiz</label><input id="kn" required><label for="ke">Elektron pochta</label><input id="ke" type="email" required><label for="kt">Xabar matni</label><textarea id="kt" required></textarea><div style="height:14px"></div><button class="btn full">Yuborish</button><div class="msg ok" id="km"></div></form></div></section>
+
+    <section class="page" id="p-admin"><h2 class="t" style="margin-top:0">Admin panel</h2><p class="lead">Demo rejim: haqiqiy loyihada bu sahifaga faqat administrator kira oladi.</p>
+      <div class="stats" id="ast" style="margin:0 0 16px"></div>
+      <div class="box" style="max-width:none"><h3>Yoʻnalishlar</h3><div id="atb"></div><h3 style="margin-top:18px">Yangi yoʻnalish qoʻshish</h3><div class="chrow" style="margin-top:10px"><input id="an" placeholder="Nomi"><input id="ac" placeholder="Mamlakat"></div><div class="chrow" style="margin-top:10px"><input id="apr" type="number" min="1" placeholder="Narx (USD)"><button class="btn" data-act="add">Qoʻshish</button></div></div>
+      <div class="box" style="max-width:none"><h3>Band qilishlar</h3><div id="abk"></div></div>
+      <div class="box" style="max-width:none"><h3>Xabarlar</h3><div id="amg"></div></div></section>
+  </main>
+  <footer><span>© 2026 Leila Travel</span> · <span>Aloqa</span>: info@leilatravel.uz · +998 71 200 00 00</footer>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var mem={};
+var S={g:function(k){try{var v=localStorage.getItem(k);return v===null?(mem[k]||null):v}catch(e){return mem[k]||null}},
+s:function(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+var J=function(k,d){try{return JSON.parse(S.g(k))||d}catch(e){return d}};
+var $=function(i){return document.getElementById(i)};
+var users=J('users',{}),cur=J('cur',null),set=J('set',{theme:'auto',cur:'usd',n1:true,n2:false});
+function save(){S.s('users',JSON.stringify(users));S.s('cur',JSON.stringify(cur));S.s('set',JSON.stringify(set))}
+
+/* theme */
+function theme(){var r=document.documentElement,t=set.theme;
+if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
+var dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+$('thB').textContent=dark?'☀️':'🌙';
+[].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.t===t)})}
+$('thB').onclick=function(){var dark=document.documentElement.getAttribute('data-theme')==='dark'||(set.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);set.theme=dark?'light':'dark';save();theme()};
+$('seg').onclick=function(e){if(e.target.dataset.t){set.theme=e.target.dataset.t;save();theme()}};
+
+/* auth */
+function showF(id){['login','reg','rec'].forEach(function(f){$(f).classList.toggle('hide',f!==id)});
+$('tabs').classList.toggle('hide',id==='rec');
+[].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.f===id)});
+['lm','rm','cm'].forEach(function(m){$(m).textContent=''})}
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){showF(b.dataset.f)})});
+function msg(id,t,ok){$(id).textContent=T(t);$(id).className='msg'+(ok?' ok':'')}
+$('login').onsubmit=function(e){e.preventDefault();var m=$('le').value.trim().toLowerCase(),u=users[m];
+if(!u||u.pw!==$('lp').value)return msg('lm','Pochta yoki parol notoʻgʻri.');
+cur=m;save();enter()};
+$('reg').onsubmit=function(e){e.preventDefault();var m=$('re').value.trim().toLowerCase();
+if($('rp').value!==$('rp2').value)return msg('rm','Parollar mos kelmadi.');
+if(users[m])return msg('rm','Bu pochta allaqachon roʻyxatdan oʻtgan.');
+users[m]={name:$('rn').value.trim(),pw:$('rp').value,phone:'',city:''};cur=m;save();enter()};
+var rcMail='';
+$('rec').onsubmit=function(e){e.preventDefault();
+if(!$('rc2').classList.contains('hide')){var p=$('cp').value;if(p.length<6)return msg('cm','Parol kamida 6 belgidan iborat boʻlsin.');
+users[rcMail].pw=p;save();msg('cm','Parol yangilandi! Endi tizimga kirishingiz mumkin.',1);$('rc2').classList.add('hide');$('rc1').classList.remove('hide');return}
+var m=$('ce').value.trim().toLowerCase();
+if(!users[m])return msg('cm','Bu pochta topilmadi.');
+rcMail=m;$('rc1').classList.add('hide');$('rc2').classList.remove('hide');$('rcs').textContent=T('Yangi parolni kiriting (demo rejim: havola oʻrniga bevosita tiklanadi).');msg('cm','')};
+
+/* app */
+function enter(){var u=users[cur];if(!u){cur=null;return}
+$('auth').classList.add('hide');$('app').classList.remove('hide');
+greet();
+var ini=u.name.charAt(0).toUpperCase();$('avB').textContent=ini;$('pav').textContent=ini;
+$('pn').textContent=u.name;$('pe').textContent=cur;$('fn').value=u.name;$('fp').value=u.phone||'';$('fc').value=u.city||'';
+redraw();go('home')}
+function out(){cur=null;save();$('app').classList.add('hide');$('auth').classList.remove('hide');$('login').reset();showF('login');drawer(false)}
+$('lo1').onclick=out;$('lo2').onclick=out;
+function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('hide',!o)}
+$('menuB').onclick=function(){drawer(true)};$('scrim').onclick=function(){drawer(false)};
+function go(p){document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});
+document.querySelectorAll('[data-p]').forEach(function(b){if(b.id!=='avB')b.classList.toggle('on',b.dataset.p===p)});
+drawer(false);window.scrollTo(0,0);if(p==='admin')drawAdmin();if(p==='fav')drawFav();if(p==='profile')drawTrips()}
+document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.p)})});
+
+$('ps').onclick=function(){var u=users[cur];u.name=$('fn').value.trim()||u.name;u.phone=$('fp').value;u.city=$('fc').value;save();
+$('pn').textContent=u.name;var i=u.name.charAt(0).toUpperCase();$('avB').textContent=i;$('pav').textContent=i;msg('pm','Maʼlumotlar saqlandi ✓',1)};
+
+/* i18n */
+var LG=['uz','en','ru','tr','ar'],L='uz',I=-1,M=new WeakMap();
+var TX={
+"Dunyoni birga kashf qilamiz":["Let’s explore the world together","Откроем мир вместе","Dünyayı birlikte keşfedelim","لنكتشف العالم معًا"],
+"Aviabilet, mehmonxona, viza va tayyor sayohat paketlari — barchasi bitta qulay platformada.":["Flights, hotels, visas and ready-made travel packages — all in one convenient platform.","Авиабилеты, отели, визы и готовые туры — всё на одной удобной платформе.","Uçak bileti, otel, vize ve hazır tur paketleri — hepsi tek bir platformda.","تذاكر طيران وفنادق وتأشيرات وباقات سفر جاهزة — كل ذلك في منصة واحدة."],
+"120+ yoʻnalish":["120+ destinations","120+ направлений","120+ destinasyon","أكثر من 120 وجهة"],
+"24/7 qoʻllab-quvvatlash":["24/7 support","Поддержка 24/7","7/24 destek","دعم على مدار الساعة"],
+"Xavfsiz toʻlov va kafolat":["Secure payment & guarantee","Безопасная оплата и гарантия","Güvenli ödeme ve garanti","دفع آمن وضمان"],
+"Kirish":["Sign in","Войти","Giriş yap","تسجيل الدخول"],
+"Roʻyxatdan oʻtish":["Sign up","Регистрация","Kayıt ol","إنشاء حساب"],
+"Xush kelibsiz!":["Welcome back!","Добро пожаловать!","Hoş geldiniz!","أهلاً بك!"],
+"Hisobingizga kiring":["Sign in to your account","Войдите в аккаунт","Hesabınıza giriş yapın","سجّل الدخول إلى حسابك"],
+"Elektron pochta":["Email","Эл. почта","E-posta","البريد الإلكتروني"],
+"Parol":["Password","Пароль","Şifre","كلمة المرور"],
+"Eslab qolish":["Remember me","Запомнить","Beni hatırla","تذكرني"],
+"Parolni unutdingizmi?":["Forgot password?","Забыли пароль?","Şifreni mi unuttun?","نسيت كلمة المرور؟"],
+"Hisob yaratish":["Create account","Создать аккаунт","Hesap oluştur","إنشاء حساب"],
+"Bir daqiqada roʻyxatdan oʻting":["Sign up in a minute","Регистрация за минуту","Bir dakikada kayıt olun","سجّل في دقيقة"],
+"Ism va familiya":["Full name","Имя и фамилия","Ad soyad","الاسم الكامل"],
+"Parol (kamida 6 belgi)":["Password (min. 6 characters)","Пароль (от 6 символов)","Şifre (en az 6 karakter)","كلمة المرور (6 أحرف على الأقل)"],
+"Parolni tasdiqlang":["Confirm password","Подтвердите пароль","Şifreyi onaylayın","تأكيد كلمة المرور"],
+"Parolni tiklash":["Reset password","Восстановление пароля","Şifre sıfırlama","استعادة كلمة المرور"],
+"Pochtangizni kiriting, tiklash qadamlarini koʻrsatamiz":["Enter your email and we’ll show the reset steps","Введите почту — покажем шаги восстановления","E-postanı gir, sıfırlama adımlarını gösterelim","أدخل بريدك وسنعرض لك خطوات الاستعادة"],
+"Davom etish":["Continue","Продолжить","Devam et","متابعة"],
+"Yangi parol":["New password","Новый пароль","Yeni şifre","كلمة مرور جديدة"],
+"Parolni saqlash":["Save password","Сохранить пароль","Şifreyi kaydet","حفظ كلمة المرور"],
+"Kirishga qaytish":["Back to sign in","Назад ко входу","Girişe dön","العودة لتسجيل الدخول"],
+"Pochta yoki parol notoʻgʻri.":["Incorrect email or password.","Неверная почта или пароль.","E-posta veya şifre hatalı.","البريد أو كلمة المرور غير صحيحة."],
+"Parollar mos kelmadi.":["Passwords don’t match.","Пароли не совпадают.","Şifreler eşleşmiyor.","كلمتا المرور غير متطابقتين."],
+"Bu pochta allaqachon roʻyxatdan oʻtgan.":["This email is already registered.","Эта почта уже зарегистрирована.","Bu e-posta zaten kayıtlı.","هذا البريد مسجّل بالفعل."],
+"Parol kamida 6 belgidan iborat boʻlsin.":["Password must be at least 6 characters.","Пароль — не менее 6 символов.","Şifre en az 6 karakter olmalı.","يجب ألا تقل كلمة المرور عن 6 أحرف."],
+"Parol yangilandi! Endi tizimga kirishingiz mumkin.":["Password updated! You can now sign in.","Пароль обновлён! Теперь можно войти.","Şifre güncellendi! Artık giriş yapabilirsiniz.","تم تحديث كلمة المرور! يمكنك تسجيل الدخول الآن."],
+"Bu pochta topilmadi.":["Email not found.","Почта не найдена.","E-posta bulunamadı.","البريد غير موجود."],
+"Yangi parolni kiriting (demo rejim: havola oʻrniga bevosita tiklanadi).":["Enter a new password (demo mode: reset happens directly instead of via link).","Введите новый пароль (демо: сброс без ссылки).","Yeni şifre girin (demo: bağlantı yerine doğrudan sıfırlanır).","أدخل كلمة مرور جديدة (وضع تجريبي: الاستعادة مباشرة دون رابط)."],
+"Maʼlumotlar saqlandi ✓":["Details saved ✓","Данные сохранены ✓","Bilgiler kaydedildi ✓","تم حفظ البيانات ✓"],
+"Bosh sahifa":["Home","Главная","Ana sayfa","الرئيسية"],
+"Xizmatlar":["Services","Услуги","Hizmetler","الخدمات"],
+"Profil":["Profile","Профиль","Profil","الملف الشخصي"],
+"Sozlamalar":["Settings","Настройки","Ayarlar","الإعدادات"],
+"Chiqish":["Log out","Выйти","Çıkış","تسجيل الخروج"],
+"Eng yaxshi narxlar, ishonchli hamkorlar va moslashuvchan rejalar bilan orzuingizdagi sayohatni bugun rejalashtiring.":["Plan your dream trip today with the best prices, trusted partners and flexible plans.","Спланируйте путешествие мечты сегодня: лучшие цены, надёжные партнёры, гибкие планы.","En iyi fiyatlar, güvenilir ortaklar ve esnek planlarla hayalinizdeki seyahati bugün planlayın.","خطط لرحلة أحلامك اليوم بأفضل الأسعار وشركاء موثوقين وخطط مرنة."],
+"Salom, {n}! Qayerga boramiz?":["Hello, {n}! Where to next?","Здравствуйте, {n}! Куда отправимся?","Merhaba {n}! Nereye gidiyoruz?","مرحبًا {n}! إلى أين نذهب؟"],
+"Toshkent":["Tashkent","Ташкент","Taşkent","طشقند"],
+"Samarqand":["Samarkand","Самарканд","Semerkant","سمرقند"],
+"Buxoro":["Bukhara","Бухара","Buhara","بخارى"],
+"Istanbul":["Istanbul","Стамбул","İstanbul","إسطنبول"],
+"Dubay":["Dubai","Дубай","Dubai","دبي"],
+"Tbilisi":["Tbilisi","Тбилиси","Tiflis","تبليسي"],
+"Bali":["Bali","Бали","Bali","بالي"],
+"Seul":["Seoul","Сеул","Seul","سول"],
+"Antalya":["Antalya","Анталья","Antalya","أنطاليا"],
+"Almati":["Almaty","Алматы","Almatı","ألماتي"],
+"Turkiya":["Türkiye","Турция","Türkiye","تركيا"],
+"BAA":["UAE","ОАЭ","BAE","الإمارات"],
+"Gruziya":["Georgia","Грузия","Gürcistan","جورجيا"],
+"Indoneziya":["Indonesia","Индонезия","Endonezya","إندونيسيا"],
+"Oʻzbekiston":["Uzbekistan","Узбекистан","Özbekistan","أوزبكستان"],
+"Janubiy Koreya":["South Korea","Южная Корея","Güney Kore","كوريا الجنوبية"],
+"Qozogʻiston":["Kazakhstan","Казахстан","Kazakistan","كازاخستان"],
+"5 kun / 4 tun":["5 days / 4 nights","5 дней / 4 ночи","5 gün / 4 gece","5 أيام / 4 ليالٍ"],
+"Qidirish":["Search","Поиск","Ara","بحث"],
+"Eng yaxshi takliflar qidirilmoqda…":["Searching best offers…","Ищем лучшие предложения…","En iyi teklifler aranıyor…","جارٍ البحث عن أفضل العروض…"],
+"Ommabop yoʻnalishlar":["Popular destinations","Популярные направления","Popüler destinasyonlar","الوجهات الشائعة"],
+"Joriy mavsum uchun eng koʻp tanlanganlar":["Most chosen this season","Самые востребованные в этом сезоне","Bu sezonun en çok tercih edilenleri","الأكثر اختيارًا هذا الموسم"],
+"Yoʻnalishlar":["Destinations","Направления","Destinasyonlar","الوجهات"],
+"Mamnun mijozlar":["Happy clients","Довольных клиентов","Mutlu müşteri","عملاء سعداء"],
+"Hamkor mehmonxonalar":["Partner hotels","Отелей-партнёров","Ortak otel","فنادق شريكة"],
+"Yordam xizmati":["Support","Поддержка","Destek hattı","خدمة الدعم"],
+"Bizning xizmatlar":["Our services","Наши услуги","Hizmetlerimiz","خدماتنا"],
+"Sayohatning har bosqichi uchun toʻliq yechim":["A complete solution for every stage of your trip","Полное решение для каждого этапа поездки","Seyahatin her aşaması için eksiksiz çözüm","حل متكامل لكل مرحلة من رحلتك"],
+"Aviabiletlar":["Flights","Авиабилеты","Uçak biletleri","تذاكر الطيران"],
+"Mehmonxonalar":["Hotels","Отели","Oteller","الفنادق"],
+"Tayyor tur paketlar":["Ready tour packages","Готовые туры","Hazır tur paketleri","باقات سياحية جاهزة"],
+"Viza yordami":["Visa assistance","Визовая поддержка","Vize yardımı","مساعدة التأشيرات"],
+"Transfer va ijara":["Transfers & car rental","Трансфер и аренда","Transfer ve kiralama","النقل وتأجير السيارات"],
+"Gid va ekskursiyalar":["Guides & tours","Гиды и экскурсии","Rehber ve geziler","مرشدون وجولات"],
+"Sayohat sugʻurtasi":["Travel insurance","Страхование","Seyahat sigortası","تأمين السفر"],
+"Mijozlarni qoʻllab-quvvatlash":["Customer support","Поддержка клиентов","Müşteri desteği","دعم العملاء"],
+"Dunyo boʻylab 700+ aviakompaniya reyslari.":["Flights from 700+ airlines worldwide.","Рейсы 700+ авиакомпаний по всему миру.","Dünya genelinde 700+ havayolu seferleri.","رحلات أكثر من 700 شركة طيران حول العالم."],
+"Hostellardan 5 yulduzli mehmonxonalargacha.":["From hostels to 5-star hotels.","От хостелов до 5-звёздочных отелей.","Hostellerden 5 yıldızlı otellere kadar.","من النُّزل إلى فنادق الخمس نجوم."],
+"Aviabilet, yashash va dasturlar bir narxda.":["Flights, stay and activities in one price.","Перелёт, проживание и программа по одной цене.","Uçak, konaklama ve program tek fiyatta.","الطيران والإقامة والبرنامج بسعر واحد."],
+"Hujjatlarni tayyorlash va topshirishda yordam.":["Help preparing and submitting documents.","Помощь с подготовкой и подачей документов.","Belge hazırlama ve başvuruda yardım.","مساعدة في إعداد المستندات وتقديمها."],
+"Aeroportdan mehmonxonagacha qulay yetib boring.":["Get from the airport to your hotel with ease.","Удобно добирайтесь от аэропорта до отеля.","Havalimanından otele rahatça ulaşın.","انتقل بسهولة من المطار إلى الفندق."],
+"Mahalliy mutaxassislar bilan unutilmas sayohat.":["An unforgettable trip with local experts.","Незабываемая поездка с местными экспертами.","Yerel uzmanlarla unutulmaz bir gezi.","رحلة لا تُنسى مع خبراء محليين."],
+"Tibbiy va bagaj xavflaridan himoya.":["Protection against medical and baggage risks.","Защита от медицинских и багажных рисков.","Tıbbi ve bagaj risklerine karşı koruma.","حماية من المخاطر الطبية ومخاطر الأمتعة."],
+"Sayohatdan oldin va davomida yoningizdamiz.":["We’re with you before and during your trip.","Мы рядом до и во время поездки.","Seyahat öncesinde ve sırasında yanınızdayız.","نحن معك قبل الرحلة وأثناءها."],
+"Eng arzon narx kafolati":["Lowest price guarantee","Гарантия низкой цены","En ucuz fiyat garantisi","ضمان أقل سعر"],
+"Bagaj va oʻrindiq tanlash":["Baggage & seat selection","Выбор багажа и места","Bagaj ve koltuk seçimi","اختيار الأمتعة والمقعد"],
+"Bepul bekor qilish (tarifga qarab)":["Free cancellation (fare-dependent)","Бесплатная отмена (по тарифу)","Ücretsiz iptal (tarifeye göre)","إلغاء مجاني (حسب التعرفة)"],
+"Haqiqiy mehmonlar sharhlari":["Real guest reviews","Отзывы реальных гостей","Gerçek misafir yorumları","تقييمات ضيوف حقيقيين"],
+"Nonushta va transfer bilan":["With breakfast & transfer","С завтраком и трансфером","Kahvaltı ve transfer dahil","مع الإفطار والنقل"],
+"Narx kafolati":["Price guarantee","Гарантия цены","Fiyat garantisi","ضمان السعر"],
+"Guruhli va individual turlar":["Group & private tours","Групповые и индивидуальные туры","Grup ve bireysel turlar","جولات جماعية وفردية"],
+"Rasmiy gid va sugʻurta":["Official guide & insurance","Официальный гид и страховка","Resmi rehber ve sigorta","مرشد رسمي وتأمين"],
+"Toʻlovni boʻlib toʻlash":["Installment payments","Оплата в рассрочку","Taksitli ödeme","الدفع بالتقسيط"],
+"Hujjatlarni tekshirish":["Document check","Проверка документов","Belge kontrolü","فحص المستندات"],
+"Ariza toʻldirish":["Application filling","Заполнение анкеты","Başvuru doldurma","تعبئة الطلب"],
+"Holatni onlayn kuzatish":["Track status online","Онлайн-отслеживание статуса","Durumu çevrimiçi takip","تتبّع الحالة عبر الإنترنت"],
+"Shaxsiy haydovchi":["Private driver","Личный водитель","Özel şoför","سائق خاص"],
+"Avtomobil ijarasi":["Car rental","Аренда авто","Araç kiralama","تأجير السيارات"],
+"Belgilangan narx":["Fixed price","Фиксированная цена","Sabit fiyat","سعر ثابت"],
+"Oʻzbek, rus, ingliz tillarida":["In Uzbek, Russian, English","На узбекском, русском, английском","Özbekçe, Rusça, İngilizce","بالأوزبكية والروسية والإنجليزية"],
+"Kichik guruhlar":["Small groups","Малые группы","Küçük gruplar","مجموعات صغيرة"],
+"Shaxsiy marshrutlar":["Personal itineraries","Индивидуальные маршруты","Kişisel rotalar","مسارات مخصصة"],
+"Tibbiy xarajatlar qoplanadi":["Medical costs covered","Покрытие медрасходов","Tıbbi giderler karşılanır","تغطية النفقات الطبية"],
+"Reys kechikishi":["Flight delay cover","Задержка рейса","Uçuş gecikmesi","تأخر الرحلة"],
+"24/7 yordam":["24/7 assistance","Помощь 24/7","7/24 yardım","مساعدة على مدار الساعة"],
+"Telefon, chat, pochta":["Phone, chat, email","Телефон, чат, почта","Telefon, sohbet, e-posta","هاتف ودردشة وبريد"],
+"Tezkor javob":["Fast response","Быстрый ответ","Hızlı yanıt","استجابة سريعة"],
+"Favqulodda yordam":["Emergency help","Экстренная помощь","Acil yardım","مساعدة طارئة"],
+"dan":["from","от","başlangıç","ابتداءً من"],
+"Bepul":["Free","Бесплатно","Ücretsiz","مجانًا"],
+"soʻm":["UZS","сум","som","سوم"],
+"Telefon":["Phone","Телефон","Telefon","الهاتف"],
+"Shahar":["City","Город","Şehir","المدينة"],
+"Saqlash":["Save","Сохранить","Kaydet","حفظ"],
+"Mening sayohatlarim":["My trips","Мои поездки","Seyahatlerim","رحلاتي"],
+"Hozircha band qilingan sayohat yoʻq. Bosh sahifadan yoʻnalish tanlang.":["No bookings yet. Pick a destination on the home page.","Пока нет бронирований. Выберите направление на главной.","Henüz rezervasyon yok. Ana sayfadan bir destinasyon seçin.","لا توجد حجوزات بعد. اختر وجهة من الصفحة الرئيسية."],
+"Koʻrinish":["Appearance","Оформление","Görünüm","المظهر"],
+"Kun, tun yoki qurilma sozlamasi":["Day, night or device setting","День, ночь или как в системе","Gündüz, gece veya cihaz ayarı","نهاري أو ليلي أو حسب الجهاز"],
+"Kun":["Day","День","Gündüz","نهار"],
+"Tun":["Night","Ночь","Gece","ليل"],
+"Avto":["Auto","Авто","Otomatik","تلقائي"],
+"Valyuta":["Currency","Валюта","Para birimi","العملة"],
+"Narxlar qaysi valyutada koʻrsatiladi":["Currency used to display prices","Валюта отображения цен","Fiyatların gösterileceği para birimi","عملة عرض الأسعار"],
+"Email bildirishnomalar":["Email notifications","Уведомления по почте","E-posta bildirimleri","إشعارات البريد"],
+"Chegirma va yangiliklar":["Deals and news","Скидки и новости","İndirimler ve haberler","العروض والأخبار"],
+"Push bildirishnomalar":["Push notifications","Push-уведомления","Push bildirimleri","الإشعارات الفورية"],
+"Band qilish holati haqida":["About booking status","О статусе бронирования","Rezervasyon durumu hakkında","حول حالة الحجز"],
+"Hisobdan chiqish":["Log out","Выйти из аккаунта","Hesaptan çık","تسجيل الخروج"],
+"Menyu":["Menu","Меню","Menü","القائمة"],
+"Kun/Tun rejimi":["Day/Night mode","День/Ночь","Gündüz/Gece modu","الوضع النهاري/الليلي"],
+"Sana":["Date","Дата","Tarih","التاريخ"],
+"Til":["Language","Язык","Dil","اللغة"],
+"Aloqa":["Contact","Контакты","İletişim","تواصل"]
+};
+var TY={
+"Shahar yoki mamlakat qidirish":["Search city or country","Поиск города или страны"],
+"Standart tartib":["Default order","По умолчанию"],
+"Narx: arzondan qimmatga":["Price: low to high","Цена: по возрастанию"],
+"Narx: qimmatdan arzonga":["Price: high to low","Цена: по убыванию"],
+"Maks. narx:":["Max price:","Макс. цена:"],
+"Hech narsa topilmadi":["Nothing found","Ничего не найдено"],
+"Aksiyalar va chegirmalar":["Deals & discounts","Акции и скидки"],
+"Band qilishda promo-kodni kiriting":["Enter the promo code when booking","Введите промокод при бронировании"],
+"Mijozlar fikrlari":["Customer reviews","Отзывы клиентов"],
+"Mingdan ortiq sayohatchilar bizni tanlagan":["Over a thousand travelers chose us","Нас выбрали более тысячи путешественников"],
+"Yangiliklarga obuna boʻling":["Subscribe to news","Подпишитесь на новости"],
+"Maxsus takliflarni birinchi boʻlib oling":["Be the first to get special offers","Первыми получайте спецпредложения"],
+"Elektron pochtangiz":["Your email","Ваша почта"],
+"Obuna boʻlish":["Subscribe","Подписаться"],
+"Obuna boʻldingiz ✓":["You’re subscribed ✓","Вы подписаны ✓"],
+"Sevimlilar":["Favorites","Избранное"],
+"Sevimli":["Favorite","Избранное"],
+"Savol-javob":["FAQ","Вопросы и ответы"],
+"Admin panel":["Admin panel","Админ-панель"],
+"Orqaga":["Back","Назад"],
+"Koʻrilishi kerak joylar":["Must-see places","Что посмотреть"],
+"Eng yaxshi mavsum":["Best season","Лучший сезон"],
+"Narxga kiradi":["Included in price","Входит в цену"],
+"Aviabilet":["Flight ticket","Авиабилет"],
+"Mehmonxona (4 tun)":["Hotel (4 nights)","Отель (4 ночи)"],
+"Transfer":["Transfer","Трансфер"],
+"Sugʻurta":["Insurance","Страховка"],
+"Band qilish":["Book now","Забронировать"],
+"Sevimlilarga qoʻshish":["Add to favorites","В избранное"],
+"Sevimlilardan olib tashlash":["Remove from favorites","Убрать из избранного"],
+"Sayohat sanasi":["Travel date","Дата поездки"],
+"Kattalar soni":["Number of adults","Число взрослых"],
+"Paket":["Package","Пакет"],
+"Standart":["Standard","Стандарт"],
+"Komfort":["Comfort","Комфорт"],
+"Premium":["Premium","Премиум"],
+"Promo-kod":["Promo code","Промокод"],
+"Qoʻllash":["Apply","Применить"],
+"Toʻlov usuli":["Payment method","Способ оплаты"],
+"Bank kartasi":["Bank card","Банковская карта"],
+"Naqd pul (ofisda)":["Cash (at office)","Наличные (в офисе)"],
+"Karta egasi":["Cardholder","Владелец карты"],
+"Karta raqami":["Card number","Номер карты"],
+"Amal qilish muddati":["Expiry date","Срок действия"],
+"Demo rejim: haqiqiy toʻlov amalga oshirilmaydi, karta maʼlumotlari saqlanmaydi.":["Demo mode: no real payment is made and card details are not stored.","Демо-режим: реальная оплата не выполняется, данные карты не сохраняются."],
+"Narx":["Price","Цена"],
+"Chegirma":["Discount","Скидка"],
+"Jami":["Total","Итого"],
+"Band qilishni tasdiqlash":["Confirm booking","Подтвердить бронирование"],
+"Promo-kod qoʻllandi ✓":["Promo code applied ✓","Промокод применён ✓"],
+"Promo-kod notoʻgʻri.":["Invalid promo code.","Неверный промокод."],
+"Sanani toʻgʻri tanlang.":["Please choose a valid date.","Выберите корректную дату."],
+"Karta maʼlumotlari notoʻgʻri.":["Invalid card details.","Неверные данные карты."],
+"Band qilindi! Buyurtma raqami:":["Booked! Order number:","Забронировано! Номер заказа:"],
+"kishi":["pax","чел."],
+"Tasdiqlandi":["Confirmed","Подтверждено"],
+"Bekor qilindi":["Cancelled","Отменено"],
+"Bekor qilish":["Cancel","Отменить"],
+"Hozircha sevimli yoʻnalishlar yoʻq. Yurakcha (♡) bosing.":["No favorites yet. Tap the heart (♡).","Пока нет избранного. Нажмите на сердечко (♡)."],
+"Koʻp beriladigan savollar":["Frequently asked questions","Часто задаваемые вопросы"],
+"Biz bilan bogʻlaning":["Contact us","Свяжитесь с нами"],
+"Savolingiz bormi? Yozing, tez orada javob beramiz.":["Have a question? Write to us and we’ll reply soon.","Есть вопрос? Напишите — скоро ответим."],
+"Ismingiz":["Your name","Ваше имя"],
+"Xabar matni":["Message","Сообщение"],
+"Yuborish":["Send","Отправить"],
+"Xabaringiz yuborildi ✓":["Message sent ✓","Сообщение отправлено ✓"],
+"Demo rejim: haqiqiy loyihada bu sahifaga faqat administrator kira oladi.":["Demo mode: in a real project only an administrator can open this page.","Демо-режим: в реальном проекте эта страница доступна только администратору."],
+"Foydalanuvchilar":["Users","Пользователи"],
+"Band qilishlar":["Bookings","Бронирования"],
+"Daromad":["Revenue","Доход"],
+"Xabarlar":["Messages","Сообщения"],
+"Obunachilar":["Subscribers","Подписчики"],
+"Yangi yoʻnalish qoʻshish":["Add new destination","Добавить направление"],
+"Nomi":["Name","Название"],
+"Mamlakat":["Country","Страна"],
+"Narx (USD)":["Price (USD)","Цена (USD)"],
+"Qoʻshish":["Add","Добавить"],
+"Oʻchirish":["Delete","Удалить"],
+"Hali yoʻq":["None yet","Пока нет"]
+};
+for(var tk in TY)TX[tk]=TY[tk];
+function T(s){var k=s.trim();return(L==='uz'||!TX[k])?s:s.replace(k,function(){return TX[k][I]||TX[k][0]})}
+function tr(){var w=document.createTreeWalker(document.body,4),n,r,k,x;
+while(n=w.nextNode()){if(n.parentNode.tagName==='SCRIPT')continue;
+r=M.get(n);if(!r||r.v!==n.nodeValue)r={o:n.nodeValue};
+k=r.o.trim().replace(/^[^\p{L}\d]+/u,'');
+x=(L!=='uz'&&TX[k])?r.o.replace(k,function(){return TX[k][I]||TX[k][0]}):r.o;
+if(x!==n.nodeValue)n.nodeValue=x;r.v=x;M.set(n,r)}
+document.querySelectorAll('[placeholder],[aria-label]').forEach(function(e){var o=e._o||(e._o={});['placeholder','aria-label'].forEach(function(a){if(e.hasAttribute(a)){if(o[a]===undefined)o[a]=e.getAttribute(a);e.setAttribute(a,T(o[a]))}})})}
+function greet(){var u=users[cur];if(u)$('hi').textContent=T('Salom, {n}! Qayerga boramiz?').replace('{n}',u.name.split(' ')[0])}
+function setLang(l){L=LG.indexOf(l)>-1?l:'uz';I=LG.indexOf(L)-1;set.lang=L;save();var r=document.documentElement;r.lang=L;r.dir=L==='ar'?'rtl':'ltr';
+document.querySelectorAll('.lg').forEach(function(s){s.value=L});greet();redraw()}
+document.querySelectorAll('.lg').forEach(function(s){s.onchange=function(){setLang(this.value)}});
+/* landmark art */
+var A=[
+['#ffb38a','#ffe9df','<path d="M78 118V94q42-62 84 0v24z" fill="#e8c4a2"/><path d="M96 80q24-30 48 0z" fill="#d79c73"/><rect x="52" y="60" width="8" height="58" fill="#f5e6d6"/><path d="M50 60l6-16 6 16z" fill="#c4825a"/><rect x="180" y="60" width="8" height="58" fill="#f5e6d6"/><path d="M178 60l6-16 6 16z" fill="#c4825a"/><path d="M64 118v-18q10-16 20 0v18zM156 118v-18q10-16 20 0v18z" fill="#dcb592"/>','#1e9aa6'],
+['#7fd6e0','#e5f7f4','<path d="M112 118L118 40 120 12 122 40 128 118z" fill="#f4fbfb"/><path d="M114 70h12M115 90h10" stroke="#9fd8d0" stroke-width="2"/><rect x="40" y="82" width="16" height="36" fill="#9fd8d0"/><rect x="60" y="68" width="18" height="50" fill="#b5e3dd"/><rect x="84" y="90" width="14" height="28" fill="#9fd8d0"/><rect x="142" y="76" width="16" height="42" fill="#b5e3dd"/><rect x="162" y="92" width="20" height="26" fill="#9fd8d0"/><rect x="186" y="80" width="14" height="38" fill="#b5e3dd"/>','#e8c68a'],
+['#ffd98a','#fff3d4','<path d="M0 118Q60 62 130 94T240 80V118z" fill="#d6a85f"/><rect x="104" y="64" width="36" height="28" fill="#f4e6c8"/><path d="M108 64l14-24 14 24z" fill="#b5834a"/><rect x="40" y="94" width="14" height="24" fill="#f0d6a8"/><rect x="58" y="88" width="14" height="30" fill="#e8c88e"/><rect x="170" y="90" width="14" height="28" fill="#f0d6a8"/><rect x="188" y="96" width="14" height="22" fill="#e8c88e"/>','#a9784a'],
+['#9be3d0','#e6fbf2','<path d="M74 118V72l12-8 6 10v44zM166 118V72l-12-8-6 10v44z" fill="#6b5a4a"/><path d="M74 90h18M148 90h18" stroke="#8a7560" stroke-width="3"/><path d="M30 118q4-34 12-58" stroke="#6b4a2f" stroke-width="4" fill="none"/><path d="M42 60q-20-10-32 4M42 60q22-12 34 0M42 60q-6-22-22-24M42 60q8-22 28-20" stroke="#2f9e6f" stroke-width="5" fill="none" stroke-linecap="round"/>','#2bb3a3'],
+['#7fb8ff','#e6f1ff','<rect x="30" y="78" width="54" height="40" fill="#e7c98f"/><path d="M42 78a15 15 0 0 1 30 0z" fill="#1fa5b8"/><rect x="156" y="78" width="54" height="40" fill="#e7c98f"/><path d="M168 78a15 15 0 0 1 30 0z" fill="#1fa5b8"/><rect x="92" y="56" width="56" height="62" fill="#efd7a2"/><path d="M104 118V84a16 16 0 0 1 32 0v34z" fill="#2a6fb0"/><rect x="84" y="44" width="9" height="74" fill="#d9b574"/><rect x="147" y="44" width="9" height="74" fill="#d9b574"/><path d="M82 44h13l-6.5-8zM145 44h13l-6.5-8z" fill="#1fa5b8"/><ellipse cx="120" cy="50" rx="14" ry="12" fill="#1fa5b8"/>','#c9a063'],
+['#c4b5fd','#f1ecff','<rect x="58" y="94" width="124" height="24" fill="#8b8fa3"/><path d="M70 118v-18a14 14 0 0 1 28 0v18zM142 118v-18a14 14 0 0 1 28 0v18z" fill="#4a4d63"/><rect x="72" y="76" width="96" height="18" fill="#d94f4f"/><path d="M48 76q72-26 144 0l-8 8H56z" fill="#5a4bb5"/><rect x="92" y="60" width="56" height="16" fill="#d94f4f"/><path d="M80 60q40-16 80 0l-6 8H86z" fill="#4b3fa8"/>','#7bbf8e'],
+['#ffc08a','#ffeede','<rect x="108" y="48" width="22" height="70" fill="#d8a46a"/><path d="M107 48l12-24 12 24z" fill="#c4825a"/><path d="M112 60v58M119 60v58M126 60v58" stroke="#c4925a" stroke-width="1.5"/><path d="M50 118V96q22-30 44 0v22z" fill="#f1dcc3"/><path d="M146 118v-16q18-26 36 0v16z" fill="#ead2b5"/><rect x="190" y="70" width="6" height="48" fill="#f5e6d6"/><path d="M188 70l5-14 5 14z" fill="#c4825a"/>','#1b8fb3'],
+['#a8c4ff','#eef3ff','<path d="M0 118L46 58l26 30 44-64 56 76 32-34 36 52z" fill="#8fa5d6"/><path d="M116 24l-14 22 9-5 5 8 6-8 9 5z" fill="#fff"/><path d="M46 58l-10 14 6-3 4 5 4-5 6 3z" fill="#fff"/><rect x="96" y="90" width="32" height="28" fill="#ffd27a"/><path d="M100 90l12-24 12 24z" fill="#d25a4a"/>','#6fbf8a']
+];
+function art(i){if(i>=100){var h=PM[i-100];return h?'<img src="'+PHU[i-100]+'" alt="'+h[2]+'" loading="lazy">':''}var c=A[i];return '<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" role="img"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="240" height="140" fill="url(#g'+i+')"/><circle cx="196" cy="30" r="14" fill="#fff" opacity=".8"/>'+c[2]+'<rect y="118" width="240" height="22" fill="'+c[3]+'"/></svg>'}
+/* data */
+var D=[['🏛️','Istanbul','Turkiya',420,'#ffe3d9'],['🏙️','Dubay','BAA',510,'#d9f5f1'],['⛰️','Tbilisi','Gruziya',360,'#fff3cf'],['🏝️','Bali','Indoneziya',890,'#d9ecff'],['🕌','Samarqand','Oʻzbekiston',120,'#ffe3d9'],['🗼','Seul','Janubiy Koreya',780,'#ece0ff'],['🌴','Antalya','Turkiya',390,'#d9f5f1'],['🏔️','Almati','Qozogʻiston',210,'#d9ecff']];
+function price(n){return set.cur==='uzs'?(n*12700).toLocaleString('ru-RU')+' <span>soʻm</span>':set.cur==='eur'?'€'+Math.round(n*.92):'$'+n}
+D.forEach(function(d,i){d[5]=i});
+var PHU=["img/01-new-york.jpg", "img/02-paris.jpg", "img/03-giza.jpg", "img/04-great-wall.jpg", "img/05-mount-fuji.jpg", "img/06-rome.jpg", "img/07-barcelona.jpg", "img/08-istanbul.jpg", "img/09-london.jpg", "img/10-moscow.jpg", "img/11-neuschwanstein.jpg", "img/12-agra.jpg", "img/13-dubai.jpg", "img/14-makkah.jpg", "img/15-rio.jpg", "img/16-niagara.jpg", "img/17-sydney.jpg", "img/18-seoul.jpg", "img/19-singapore.jpg", "img/20-bangkok.jpg", "img/21-matterhorn.jpg", "img/22-kinderdijk.jpg", "img/23-stockholm.jpg", "img/24-chichen-itza.jpg", "img/25-milford-sound.jpg"];
+var PM=[
+['Nyu-York','AQSH','Statue of Liberty',1200,[4,6],['Statue of Liberty','Central Park','Times Square','Brooklyn Bridge']],
+['Parij','Fransiya','Eiffel Tower',950,[4,6],['Eiffel Tower','Louvre','Montmartre','Seine Cruise']],
+['Giza','Misr','Giza Pyramids',600,[10,4],['Great Pyramids','Sphinx','Egyptian Museum','Nile Cruise']],
+['Buyuk Xitoy devori','Xitoy','Great Wall of China',1000,[4,5],['Badaling','Mutianyu','Forbidden City','Temple of Heaven']],
+['Fuji tog\u02bbi','Yaponiya','Mount Fuji',1300,[3,5],['Chureito Pagoda','Lake Kawaguchi','Hakone','Tokyo']],
+['Rim','Italiya','Colosseum',900,[4,6],['Colosseum','Vatican','Trevi Fountain','Roman Forum']],
+['Barselona','Ispaniya','Sagrada Fam\u00edlia',850,[5,9],['Sagrada Fam\u00edlia','Park G\u00fcell','La Rambla','Gothic Quarter']],
+['Istanbul','Turkiya','Hagia Sophia',420,[4,6],['Hagia Sophia','Blue Mosque','Topkapi Palace','Grand Bazaar']],
+['London','Buyuk Britaniya','Big Ben',1100,[5,9],['Big Ben','Tower Bridge','British Museum','London Eye']],
+['Moskva','Rossiya','Saint Basil\u2019s Cathedral',700,[6,8],['Saint Basil\u2019s Cathedral','Red Square','Kremlin','Bolshoi Theatre']],
+['Noyshvanshteyn','Germaniya','Neuschwanstein Castle',950,[5,10],['Neuschwanstein Castle','Hohenschwangau','Marienbr\u00fccke','Munich']],
+['Agra','Hindiston','Taj Mahal',650,[10,3],['Taj Mahal','Agra Fort','Fatehpur Sikri','Delhi']],
+['Dubay','BAA','Burj Khalifa',510,[11,3],['Burj Khalifa','Dubai Mall','Palm Jumeirah','Desert Safari']],
+['Makka','Saudiya Arabistoni','Abraj Al Bait',800,[11,3],['Masjid al-Haram','Abraj Al Bait','Jabal al-Nur','Madinah']],
+['Rio-de-Janeyro','Braziliya','Christ the Redeemer',1150,[12,3],['Christ the Redeemer','Copacabana','Sugarloaf Mountain','Ipanema']],
+['Niagara','Kanada','Niagara Falls',1000,[6,9],['Horseshoe Falls','Maid of the Mist','Skylon Tower','Niagara-on-the-Lake']],
+['Sidney','Avstraliya','Sydney Opera House',1500,[9,11],['Opera House','Harbour Bridge','Bondi Beach','Taronga Zoo']],
+['Seul','Janubiy Koreya','Gyeongbokgung Palace',780,[4,5],['Gyeongbokgung Palace','N Seoul Tower','Bukchon Hanok Village','Myeongdong']],
+['Singapur','Singapur','Marina Bay Sands',1000,[2,4],['Marina Bay Sands','Gardens by the Bay','Merlion Park','Sentosa']],
+['Bangkok','Tayland','Wat Arun',600,[11,2],['Wat Arun','Grand Palace','Chatuchak Market','Chao Phraya River']],
+['Matterhorn','Shveytsariya','Matterhorn',1400,[6,9],['Zermatt','Gornergrat','Glacier Paradise','Matterhorn Museum']],
+['Kinderdijk','Niderlandiya','Kinderdijk Windmills',900,[4,5],['Windmills','Tulip Fields','Amsterdam','Keukenhof']],
+['Stokgolm','Shvetsiya','Gamla Stan',1000,[5,8],['Gamla Stan','Vasa Museum','Djurg\u00e5rden','Royal Palace']],
+['Chichen Itza','Meksika','Chichen Itza Pyramid',850,[11,4],['El Castillo','Cenote Ik Kil','Valladolid','Canc\u00fan']],
+['Milford Sound','Yangi Zelandiya','Milford Sound',1900,[12,3],['Milford Sound Cruise','Mitre Peak','Fiordland','Queenstown']]
+];
+var TZ={
+'Nyu-York':['New York','\u041d\u044c\u044e-\u0419\u043e\u0440\u043a'],'Parij':['Paris','\u041f\u0430\u0440\u0438\u0436'],'Giza':['Giza','\u0413\u0438\u0437\u0430'],'Buyuk Xitoy devori':['Great Wall of China','\u0412\u0435\u043b\u0438\u043a\u0430\u044f \u041a\u0438\u0442\u0430\u0439\u0441\u043a\u0430\u044f \u0441\u0442\u0435\u043d\u0430'],'Fuji tog\u02bbi':['Mount Fuji','\u0413\u043e\u0440\u0430 \u0424\u0443\u0434\u0437\u0438'],'Rim':['Rome','\u0420\u0438\u043c'],'Barselona':['Barcelona','\u0411\u0430\u0440\u0441\u0435\u043b\u043e\u043d\u0430'],'London':['London','\u041b\u043e\u043d\u0434\u043e\u043d'],'Moskva':['Moscow','\u041c\u043e\u0441\u043a\u0432\u0430'],'Noyshvanshteyn':['Neuschwanstein','\u041d\u043e\u0439\u0448\u0432\u0430\u043d\u0448\u0442\u0430\u0439\u043d'],'Agra':['Agra','\u0410\u0433\u0440\u0430'],'Makka':['Makkah','\u041c\u0435\u043a\u043a\u0430'],'Rio-de-Janeyro':['Rio de Janeiro','\u0420\u0438\u043e-\u0434\u0435-\u0416\u0430\u043d\u0435\u0439\u0440\u043e'],'Niagara':['Niagara Falls','\u041d\u0438\u0430\u0433\u0430\u0440\u0441\u043a\u0438\u0439 \u0432\u043e\u0434\u043e\u043f\u0430\u0434'],'Sidney':['Sydney','\u0421\u0438\u0434\u043d\u0435\u0439'],'Singapur':['Singapore','\u0421\u0438\u043d\u0433\u0430\u043f\u0443\u0440'],'Bangkok':['Bangkok','\u0411\u0430\u043d\u0433\u043a\u043e\u043a'],'Matterhorn':['Matterhorn','\u041c\u0430\u0442\u0442\u0435\u0440\u0445\u043e\u0440\u043d'],'Kinderdijk':['Kinderdijk','\u041a\u0438\u043d\u0434\u0435\u0440\u0434\u0435\u0439\u043a'],'Stokgolm':['Stockholm','\u0421\u0442\u043e\u043a\u0433\u043e\u043b\u044c\u043c'],'Chichen Itza':['Chichen Itza','\u0427\u0438\u0447\u0435\u043d-\u0418\u0446\u0430'],'Milford Sound':['Milford Sound','\u041c\u0438\u043b\u0444\u043e\u0440\u0434-\u0421\u0430\u0443\u043d\u0434'],
+'AQSH':['USA','\u0421\u0428\u0410'],'Fransiya':['France','\u0424\u0440\u0430\u043d\u0446\u0438\u044f'],'Misr':['Egypt','\u0415\u0433\u0438\u043f\u0435\u0442'],'Xitoy':['China','\u041a\u0438\u0442\u0430\u0439'],'Yaponiya':['Japan','\u042f\u043f\u043e\u043d\u0438\u044f'],'Italiya':['Italy','\u0418\u0442\u0430\u043b\u0438\u044f'],'Ispaniya':['Spain','\u0418\u0441\u043f\u0430\u043d\u0438\u044f'],'Buyuk Britaniya':['United Kingdom','\u0412\u0435\u043b\u0438\u043a\u043e\u0431\u0440\u0438\u0442\u0430\u043d\u0438\u044f'],'Rossiya':['Russia','\u0420\u043e\u0441\u0441\u0438\u044f'],'Germaniya':['Germany','\u0413\u0435\u0440\u043c\u0430\u043d\u0438\u044f'],'Hindiston':['India','\u0418\u043d\u0434\u0438\u044f'],'Saudiya Arabistoni':['Saudi Arabia','\u0421\u0430\u0443\u0434\u043e\u0432\u0441\u043a\u0430\u044f \u0410\u0440\u0430\u0432\u0438\u044f'],'Braziliya':['Brazil','\u0411\u0440\u0430\u0437\u0438\u043b\u0438\u044f'],'Kanada':['Canada','\u041a\u0430\u043d\u0430\u0434\u0430'],'Avstraliya':['Australia','\u0410\u0432\u0441\u0442\u0440\u0430\u043b\u0438\u044f'],'Tayland':['Thailand','\u0422\u0430\u0438\u043b\u0430\u043d\u0434'],'Shveytsariya':['Switzerland','\u0428\u0432\u0435\u0439\u0446\u0430\u0440\u0438\u044f'],'Niderlandiya':['Netherlands','\u041d\u0438\u0434\u0435\u0440\u043b\u0430\u043d\u0434\u044b'],'Shvetsiya':['Sweden','\u0428\u0432\u0435\u0446\u0438\u044f'],'Meksika':['Mexico','\u041c\u0435\u043a\u0441\u0438\u043a\u0430'],'Yangi Zelandiya':['New Zealand','\u041d\u043e\u0432\u0430\u044f \u0417\u0435\u043b\u0430\u043d\u0434\u0438\u044f']};
+for(var zk in TZ)TX[zk]=TZ[zk];
+var MON=[['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'],['January','February','March','April','May','June','July','August','September','October','November','December'],['\u042f\u043d\u0432\u0430\u0440\u044c','\u0424\u0435\u0432\u0440\u0430\u043b\u044c','\u041c\u0430\u0440\u0442','\u0410\u043f\u0440\u0435\u043b\u044c','\u041c\u0430\u0439','\u0418\u044e\u043d\u044c','\u0418\u044e\u043b\u044c','\u0410\u0432\u0433\u0443\u0441\u0442','\u0421\u0435\u043d\u0442\u044f\u0431\u0440\u044c','\u041e\u043a\u0442\u044f\u0431\u0440\u044c','\u041d\u043e\u044f\u0431\u0440\u044c','\u0414\u0435\u043a\u0430\u0431\u0440\u044c']];
+var OLD=D.filter(function(d){return ['Tbilisi','Bali','Samarqand','Antalya','Almati'].indexOf(d[1])>-1});
+var D0=[OLD[2]].concat(PM.map(function(m,k){return ['\ud83d\udccd',m[0],m[1],m[3],'#fff',100+k]}),[OLD[0],OLD[1],OLD[3],OLD[4]]);
+var sd=J('dests2',null);D=(sd&&sd.length)?sd:D0;
+function info(d){var k=d[5];if(k<100){var f=INFO[k%INFO.length];return {t:Q(f[0]),p:f[1],s:Q(f[2])}}
+var h=PM[k-100]||PM[0],li=L==='uz'?0:L==='ru'?2:1,c=T(d[1]),y=T(d[2]);
+return {t:[h[2]+' bilan mashhur '+c+' \u2014 '+y+'ning eng sevimli yo\u02bbnalishlaridan biri. Madaniyat, taom va unutilmas manzaralar sizni kutmoqda.',c+', '+y+': famed for '+h[2]+'. A destination of culture, cuisine and unforgettable views.',c+', '+y+': '+h[2]+' \u0438 \u043d\u0435 \u0442\u043e\u043b\u044c\u043a\u043e. \u041a\u0443\u043b\u044c\u0442\u0443\u0440\u0430, \u043a\u0443\u0445\u043d\u044f \u0438 \u043d\u0435\u0437\u0430\u0431\u044b\u0432\u0430\u0435\u043c\u044b\u0435 \u0432\u0438\u0434\u044b.'][li],p:h[5],s:MON[li][h[4][0]-1]+'\u2013'+MON[li][h[4][1]-1]}}
+function fillPh(){if(!PHU.length)return;$('mos').innerHTML=[0,1,2,3,5,6,8,9,12,14,16,18].map(function(i){return '<img src="'+PHU[i]+'" alt="">'}).join('');
+$('hph').innerHTML=[1,12,5,4,16,0].map(function(i){return '<img src="'+PHU[i]+'" alt="'+PM[i][2]+'">'}).join('')}
+fillPh();
+function saveD(){S.s('dests2',JSON.stringify(D))}
+function E(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function Q(a){return a[L==='uz'?0:L==='ru'?2:1]||a[1]}
+function find(n){return D.filter(function(d){return d[1]===n})[0]}
+function isFav(n){var u=users[cur];return !!u&&(u.fav||[]).indexOf(n)>-1}
+var INFO=[
+[["Ikki qitʼani bogʻlovchi shahar: ming yillik saroylar, bozorlar va Bosfor boʻyidagi sayrlar.","A city spanning two continents: ancient palaces, bazaars and Bosphorus cruises.","Город на двух континентах: древние дворцы, базары и прогулки по Босфору."],["Hagia Sophia","Blue Mosque","Topkapi Palace","Grand Bazaar"],["Aprel–iyun, sentyabr–oktyabr","April–June, September–October","Апрель–июнь, сентябрь–октябрь"]],
+[["Kelajak shahri: osmonoʻpar binolar, sahro safarilari va jahon darajasidagi xaridlar.","The city of the future: skyscrapers, desert safaris and world-class shopping.","Город будущего: небоскрёбы, сафари в пустыне и шопинг мирового уровня."],["Burj Khalifa","Dubai Mall","Palm Jumeirah","Desert Safari"],["Noyabr–mart","November–March","Ноябрь–март"]],
+[["Qadimiy koʻchalar, oltingugurtli hammomlar va mazali gruzin taomlari shahri.","A city of old streets, sulfur baths and delicious Georgian food.","Город старых улиц, серных бань и вкусной грузинской кухни."],["Narikala Fortress","Old Town","Sulfur Baths","Bridge of Peace"],["May–oktyabr","May–October","Май–октябрь"]],
+[["Plyajlar, guruchzorlar va ibodatxonalar orolida yoga va dam olish.","An island of beaches, rice terraces and temples for yoga and relaxation.","Остров пляжей, рисовых террас и храмов для йоги и отдыха."],["Uluwatu Temple","Ubud Rice Terraces","Tanah Lot","Seminyak Beach"],["Aprel–oktyabr","April–October","Апрель–октябрь"]],
+[["Sharqning durdonasi: Registon, Shohizinda va Amir Temur maqbarasi.","The pearl of the East: Registan, Shah-i-Zinda and Amir Timur’s mausoleum.","Жемчужина Востока: Регистан, Шахи-Зинда и мавзолей Амира Темура."],["Registan","Shah-i-Zinda","Gur-e-Amir","Bibi-Khanym Mosque"],["Aprel–iyun, sentyabr–oktyabr","April–June, September–October","Апрель–июнь, сентябрь–октябрь"]],
+[["Anʼana va texnologiya uygʻunligi: saroylar, K-pop va koʻcha taomlari.","Where tradition meets technology: palaces, K-pop and street food.","Традиции и технологии: дворцы, K-pop и уличная еда."],["Gyeongbokgung Palace","N Seoul Tower","Bukchon Hanok Village","Myeongdong"],["Aprel–may, sentyabr–noyabr","April–May, September–November","Апрель–май, сентябрь–ноябрь"]],
+[["Turkiya rivierasi: moviy dengiz, Kaleichi eski shahri va sharsharalar.","The Turkish Riviera: blue sea, the Kaleici old town and waterfalls.","Турецкая ривьера: синее море, старый город Калеичи и водопады."],["Kaleici Old Town","Yivli Minaret","Düden Waterfalls","Konyaaltı Beach"],["May–oktyabr","May–October","Май–октябрь"]],
+[["Togʻ etagidagi shahar: Medeo, Shymbulak va yashil bogʻlar.","A city at the foot of the mountains: Medeu, Shymbulak and green parks.","Город у подножия гор: Медеу, Шымбулак и зелёные парки."],["Medeu","Shymbulak","Big Almaty Lake","Panfilov Park"],["Iyun–avgust, dekabr–mart (chang‘i)","June–August, December–March (skiing)","Июнь–август, декабрь–март (лыжи)"]]
+];
+var PROMO=[[["Birinchi sayohatga −10%","−10% on your first trip","−10% на первую поездку"],["Yangi mijozlar uchun","For new customers","Для новых клиентов"],"LEILA10"],[["Erta band qilish −5%","Early booking −5%","Раннее бронирование −5%"],["Sayohatdan 30 kun oldin","Book 30 days ahead","За 30 дней до поездки"],"EARLY5"],[["Oilaviy sayohat −8%","Family trip −8%","Семейная поездка −8%"],["4 va undan ortiq kishi uchun","For groups of 4 or more","Для групп от 4 человек"],"FAMILY8"]];
+var P={LEILA10:.1,EARLY5:.05,FAMILY8:.08};
+var FAQ=[[["Qanday band qilaman?","How do I book?","Как забронировать?"],["Yoʻnalishni tanlang, “Band qilish” tugmasini bosing, sana va odamlar sonini kiriting.","Pick a destination, press “Book now”, then enter the date and number of travelers.","Выберите направление, нажмите «Забронировать», укажите дату и число人.".replace("人","путешественников")]],
+[["Qanday toʻlov usullari bor?","Which payment methods are available?","Какие способы оплаты доступны?"],["Bank kartasi, Payme, Click yoki ofisda naqd pul (hozir demo rejim).","Bank card, Payme, Click or cash at the office (demo mode for now).","Банковская карта, Payme, Click или наличные в офисе (пока демо)."]],
+[["Band qilishni bekor qilsam boʻladimi?","Can I cancel a booking?","Можно ли отменить бронь?"],["Ha, “Profil” boʻlimida sayohatni bekor qilishingiz mumkin. Shartlar tarifga bogʻliq.","Yes, you can cancel in the “Profile” section. Terms depend on the fare.","Да, в разделе «Профиль». Условия зависят от тарифа."]],
+[["Viza kerakmi?","Do I need a visa?","Нужна ли виза?"],["Mamlakatga bogʻliq. Viza yordami xizmatimiz hujjatlarni tayyorlashda yordam beradi.","It depends on the country. Our visa assistance helps prepare documents.","Зависит от страны. Наша визовая поддержка поможет с документами."]],
+[["Promo-kodni qayerda ishlataman?","Where do I use a promo code?","Где использовать промокод?"],["Band qilish sahifasidagi “Promo-kod” maydoniga kiriting.","Enter it in the “Promo code” field on the booking page.","Введите в поле «Промокод» на странице бронирования."]],
+[["Bolalar uchun chegirma bormi?","Are there discounts for children?","Есть ли скидки для детей?"],["12 yoshgacha boʻlgan bolalarga maxsus narxlar mavjud, menejerimiz bilan bogʻlaning.","Special prices exist for children under 12; contact our manager.","Для детей до 12 лет есть специальные цены, свяжитесь с менеджером."]]];
+var REV=[["Aziz K.","Toshkent",5,["Istanbul turi juda yaxshi tashkil etilgan, hammasi vaqtida boʻldi.","The Istanbul tour was perfectly organized, everything was on time.","Тур в Стамбул организован отлично, всё вовремя."]],["Anna S.","Almati",5,["Viza yordami menga juda koʻp vaqtni tejadi.","The visa assistance saved me a lot of time.","Визовая поддержка сэкономила мне много времени."]],["Mehmet Y.","Antalya",4,["Narxlar hamyonbop, qoʻllab-quvvatlash tezkor.","Fair prices and fast support.","Адекватные цены и быстрая поддержка."]],["Fatima A.","Dubay",5,["Samarqand gidi ajoyib edi, yana boraman!","The Samarkand guide was amazing, I’ll go again!","Гид в Самарканде был потрясающий, поеду ещё!"]]];
+function card(d){return '<div class="dest" data-n="'+E(d[1])+'"><div class="pic">'+art(d[5])+'</div><button class="heart" data-act="fav" data-n="'+E(d[1])+'" aria-label="Sevimli">'+(isFav(d[1])?'❤️':'🤍')+'</button><div class="in"><b class="pr">'+price(d[3])+'</b><b>'+E(d[1])+'</b><br><small><span>'+E(d[2])+'</span> · <span>5 kun / 4 tun</span></small></div></div>'}
+function drawD(){var q=$('q').value.trim().toLowerCase(),mx=+$('px').value,s=$('fs').value;
+var l=D.filter(function(d){return d[3]<=mx&&(!q||(d[1]+' '+T(d[1])+' '+d[2]+' '+T(d[2])).toLowerCase().indexOf(q)>-1)});
+if(s==='1')l.sort(function(a,b){return a[3]-b[3]});if(s==='2')l.sort(function(a,b){return b[3]-a[3]});
+$('pxv').innerHTML=price(mx);$('dests').innerHTML=l.map(card).join('');$('none').classList.toggle('hide',l.length>0)}
+function drawFav(){var l=D.filter(function(d){return isFav(d[1])});$('favg').innerHTML=l.map(card).join('');$('favn').classList.toggle('hide',l.length>0)}
+function toggleFav(n){var u=users[cur];if(!u)return;u.fav=u.fav||[];var i=u.fav.indexOf(n);if(i>-1)u.fav.splice(i,1);else u.fav.push(n);save();redraw()}
+var dn='';
+function openDest(n){dn=n;drawDetail();go('dest')}
+function drawDetail(){var d=find(dn);if(!d)return;var f=info(d);
+$('dh').innerHTML='<div class="big">'+art(d[5])+'</div>';
+$('dbody').innerHTML='<div class="dtop"><div><h2>'+E(d[1])+'</h2><span class="mut"><span>'+E(d[2])+'</span> · <span>5 kun / 4 tun</span></span></div><div class="dp"><small><span>dan</span></small> <b>'+price(d[3])+'</b></div></div><p style="margin:14px 0">'+f.t+'</p><h3>Koʻrilishi kerak joylar</h3><div class="chips">'+f.p.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="two"><div class="box"><h3>Eng yaxshi mavsum</h3><p class="mut">'+f.s+'</p></div><div class="box"><h3>Narxga kiradi</h3><ul><li>Aviabilet</li><li>Mehmonxona (4 tun)</li><li>Transfer</li><li>Sugʻurta</li></ul></div></div><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="book" data-n="'+E(d[1])+'">Band qilish</button><button class="btn ghost" data-act="fav" data-n="'+E(d[1])+'">'+(isFav(d[1])?'Sevimlilardan olib tashlash':'Sevimlilarga qoʻshish')+'</button></div>'}
+var bn='',promo=0,TIER={'1':'Standart','1.3':'Komfort','1.7':'Premium'};
+function calc(){var d=find(bn);if(!d)return;var a=Math.max(1,+$('ba').value||1),t=+$('bt').value,sub=d[3]*a*t,off=sub*promo;
+$('bsum').innerHTML='<div class="bsm"><div class="tp">'+art(d[5])+'</div><div><b>'+E(d[1])+'</b><br><small><span>'+E(d[2])+'</span> · <span>5 kun / 4 tun</span></small></div></div>';
+$('btot').innerHTML='<div><span>Narx</span><b>'+price(Math.round(sub))+'</b></div>'+(promo?'<div><span>Chegirma</span><b>−'+price(Math.round(off))+'</b></div>':'')+'<div class="gt"><span>Jami</span><b>'+price(Math.round(sub-off))+'</b></div>';tr()}
+function startBook(n){bn=n;promo=0;$('bf').reset();$('bmsg').textContent='';$('cardf').classList.remove('hide');calc();go('book')}
+['ba','bt'].forEach(function(i){$(i).oninput=$(i).onchange=calc});
+$('bm').onchange=function(){$('cardf').classList.toggle('hide',this.value!=='card')};
+$('bpa').onclick=function(){var c=$('bp').value.trim().toUpperCase();promo=P[c]||0;msg('bmsg',promo?'Promo-kod qoʻllandi ✓':'Promo-kod notoʻgʻri.',!!promo);calc()};
+$('bf').onsubmit=function(e){e.preventDefault();var d=find(bn),u=users[cur];if(!d||!u)return;var dt=$('bd').value;
+if(!dt||dt<new Date().toISOString().slice(0,10))return msg('bmsg','Sanani toʻgʻri tanlang.');
+if($('bm').value==='card'&&($('ccn').value.replace(/\D/g,'').length!==16||$('ccv').value.length<3||!$('cex').value))return msg('bmsg','Karta maʼlumotlari notoʻgʻri.');
+var a=Math.max(1,+$('ba').value||1),t=+$('bt').value,tot=Math.round(d[3]*a*t*(1-promo)),id='LT-'+Math.random().toString(36).slice(2,8).toUpperCase();
+u.trips=(u.trips||[]).concat([{id:id,n:d[1],a:d[5],date:dt,p:a,tier:TIER[$('bt').value],tot:tot,st:0}]);save();
+msg('bmsg',T('Band qilindi! Buyurtma raqami:')+' '+id,1);$('bf').reset();drawTrips();setTimeout(function(){go('profile')},1400)};
+function drawTrips(){var u=users[cur],t=(u&&u.trips)||[];$('tn').classList.toggle('hide',t.length>0);
+$('tl').innerHTML=t.map(function(x){return '<div class="trip"><div class="tp">'+art(x.a)+'</div><div><b>'+E(x.n)+'</b> <small>'+E(x.id)+'</small><br><small>'+E(x.date)+' · '+E(x.p)+' <span>kishi</span> · <span>'+E(x.tier)+'</span></small></div><div style="text-align:right"><b>'+price(x.tot)+'</b><br><span class="bd'+(x.st?' x':'')+'"><span>'+(x.st?'Bekor qilindi':'Tasdiqlandi')+'</span></span>'+(x.st?'':'<br><button class="link" data-act="cancel" data-id="'+x.id+'">Bekor qilish</button>')+'</div></div>'}).join('')}
+function drawFaq(){$('faqs').innerHTML=FAQ.map(function(f){return '<details><summary>'+Q(f[0])+'</summary><p>'+Q(f[1])+'</p></details>'}).join('')}
+function drawPromo(){$('promos').innerHTML=PROMO.map(function(p){return '<div class="svc promo"><h3>'+Q(p[0])+'</h3><p>'+Q(p[1])+'</p><code>'+p[2]+'</code></div>'}).join('')}
+function drawRev(){$('revs').innerHTML=REV.map(function(r){return '<div class="rv"><div class="stars">'+'★'.repeat(r[2])+'☆'.repeat(5-r[2])+'</div><p>'+Q(r[3])+'</p><b>'+r[0]+'</b> <small>· <span>'+r[1]+'</span></small></div>'}).join('')}
+function drawAdmin(){var bk=[],rev=0,none='<p class="mut">Hali yoʻq</p>';Object.keys(users).forEach(function(m){(users[m].trips||[]).forEach(function(t){bk.push([m,t]);if(!t.st)rev+=t.tot})});var mg=J('msgs',[]),sb=J('subs',[]);
+$('ast').innerHTML=[[Object.keys(users).length,'Foydalanuvchilar'],[bk.length,'Band qilishlar'],[price(rev),'Daromad'],[mg.length,'Xabarlar'],[sb.length,'Obunachilar']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+$('atb').innerHTML=D.map(function(d){return '<div class="arow"><span class="n"><b>'+E(d[1])+'</b> <small class="mut">'+E(d[2])+'</small></span><input class="ap" type="number" min="1" data-n="'+E(d[1])+'" value="'+d[3]+'"><button class="btn red sm" data-act="del" data-n="'+E(d[1])+'">Oʻchirish</button></div>'}).join('');
+$('abk').innerHTML=bk.map(function(x){return '<div class="arow"><span class="n"><b>'+x[1].id+'</b> · '+E(x[0])+'</span><span>'+E(x[1].n)+'</span><b>'+price(x[1].tot)+'</b><span>'+(x[1].st?'Bekor qilindi':'Tasdiqlandi')+'</span></div>'}).join('')||none;
+$('amg').innerHTML=mg.map(function(m){return '<div class="arow"><span class="n"><b>'+E(m.n)+'</b> · '+E(m.e)+'<br>'+E(m.t)+'</span></div>'}).join('')||none}
+$('q').oninput=$('fs').onchange=$('px').oninput=drawD;
+$('kf').onsubmit=function(e){e.preventDefault();var m=J('msgs',[]);m.unshift({n:$('kn').value,e:$('ke').value,t:$('kt').value});S.s('msgs',JSON.stringify(m));$('kf').reset();msg('km','Xabaringiz yuborildi ✓',1)};
+$('nb').onclick=function(){var v=$('ne').value.trim();if(v.indexOf('@')<1)return;var s=J('subs',[]);if(s.indexOf(v)<0)s.push(v);S.s('subs',JSON.stringify(s));$('ne').value='';$('nm').textContent=T('Obuna boʻldingiz ✓')};
+document.addEventListener('change',function(e){if(e.target.classList.contains('ap')){var d=find(e.target.dataset.n);if(d){d[3]=Math.max(1,+e.target.value||d[3]);saveD();drawD()}}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');
+if(b){var a=b.dataset.act,n=b.dataset.n;
+if(a==='fav')toggleFav(n);else if(a==='book')startBook(n);
+else if(a==='cancel'){var u=users[cur];(u.trips||[]).forEach(function(t){if(t.id===b.dataset.id)t.st=1});save();redraw()}
+else if(a==='del'){D=D.filter(function(d){return d[1]!==n});saveD();redraw()}
+else if(a==='add'){var nm=$('an').value.trim(),pr=+$('apr').value;if(!nm||!pr)return;D.push(['📍',nm,$('ac').value.trim(),pr,'#fff',D.length%8]);saveD();$('an').value=$('ac').value=$('apr').value='';redraw()}
+return}
+var c=e.target.closest('.dest[data-n]');if(c)openDest(c.dataset.n)});
+var V=[['✈️','Aviabiletlar','Dunyo boʻylab 700+ aviakompaniya reyslari.',['Eng arzon narx kafolati','Bagaj va oʻrindiq tanlash','Bepul bekor qilish (tarifga qarab)'],5],
+['🏨','Mehmonxonalar','Hostellardan 5 yulduzli mehmonxonalargacha.',['Haqiqiy mehmonlar sharhlari','Nonushta va transfer bilan','Narx kafolati'],18],
+['🧳','Tayyor tur paketlar','Aviabilet, yashash va dasturlar bir narxda.',['Guruhli va individual turlar','Rasmiy gid va sugʻurta','Toʻlovni boʻlib toʻlash'],299],
+['🛂','Viza yordami','Hujjatlarni tayyorlash va topshirishda yordam.',['Hujjatlarni tekshirish','Ariza toʻldirish','Holatni onlayn kuzatish'],40],
+['🚐','Transfer va ijara','Aeroportdan mehmonxonagacha qulay yetib boring.',['Shaxsiy haydovchi','Avtomobil ijarasi','Belgilangan narx'],20],
+['🧭','Gid va ekskursiyalar','Mahalliy mutaxassislar bilan unutilmas sayohat.',['Oʻzbek, rus, ingliz tillarida','Kichik guruhlar','Shaxsiy marshrutlar'],25],
+['🛡️','Sayohat sugʻurtasi','Tibbiy va bagaj xavflaridan himoya.',['Tibbiy xarajatlar qoplanadi','Reys kechikishi','24/7 yordam'],8],
+['💬','Mijozlarni qoʻllab-quvvatlash','Sayohatdan oldin va davomida yoningizdamiz.',['Telefon, chat, pochta','Tezkor javob','Favqulodda yordam'],0]];
+function drawS(){$('svcs').innerHTML=V.map(function(v){return '<div class="svc"><div class="ic">'+v[0]+'</div><h3>'+v[1]+'</h3><p>'+v[2]+'</p><ul>'+v[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="pp">'+(v[4]?'<span>dan</span> '+price(v[4]):'Bepul')+'</div></div>'}).join('')}
+function redraw(){drawD();drawS();drawFav();drawFaq();drawPromo();drawRev();drawDetail();drawTrips();drawAdmin();if(bn)calc();tr()}
+
+$('cur').onchange=function(){set.cur=this.value;save();redraw()};
+['n1','n2'].forEach(function(i){$(i).onchange=function(){set[i]=this.checked;save()}});
+$('sb').onclick=function(){var d=$('sd').value;msg('sm','🔎 '+$('sf').value+' → '+$('st').value+(d?' · '+d:'')+' · '+T('Eng yaxshi takliflar qidirilmoqda…'),1)};
+
+$('cur').value=set.cur;$('n1').checked=!!set.n1;$('n2').checked=!!set.n2;
+theme();redraw();setLang(set.lang||'uz');
+/* ===== BACKEND (Supabase). config.js bo'sh bo'lsa, demo rejim ishlaydi ===== */
+var CFG=window.LEILA_CONFIG||{},SB=null,SBU=null,isAdm=false;
+if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase){SB=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}
+if(SB){
+users={};cur=null;
+var dbq=function(q){return q.then(function(r){if(r&&r.error&&window.console)console.warn(r.error.message);return r})};
+var TB={'Pochtangizga tasdiqlash havolasi yuborildi. Havolani bosib, keyin kiring.':['A confirmation link was sent to your email. Click it, then sign in.','\u0421\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0430 \u043d\u0430 \u043f\u043e\u0447\u0442\u0443. \u041f\u0435\u0440\u0435\u0439\u0434\u0438\u0442\u0435 \u043f\u043e \u043d\u0435\u0439 \u0438 \u0432\u043e\u0439\u0434\u0438\u0442\u0435.'],
+'Tiklash havolasi pochtangizga yuborildi.':['A reset link was sent to your email.','\u0421\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0430 \u043d\u0430 \u043f\u043e\u0447\u0442\u0443.'],
+'Xatolik yuz berdi. Qayta urinib ko\u02bbring.':['Something went wrong. Please try again.','\u041f\u0440\u043e\u0438\u0437\u043e\u0448\u043b\u0430 \u043e\u0448\u0438\u0431\u043a\u0430. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0441\u043d\u043e\u0432\u0430.'],
+'Yangi parol kiriting':['Enter a new password','\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043d\u043e\u0432\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u044c']};
+for(var tbk in TB)TX[tbk]=TB[tbk];
+var recov=/type=recovery/.test(location.hash+location.search);
+var hideAdm=function(){document.querySelectorAll('[data-p="admin"]').forEach(function(b){b.classList.toggle('hide',!isAdm)});$('atb').parentNode.classList.add('hide')};
+var load=async function(u){
+var m=(u.email||'').toLowerCase(),pr=await SB.from('profiles').select('*').eq('id',u.id).single(),p=pr.data||{};
+var bk=await SB.from('bookings').select('*').eq('user_id',u.id).order('created_at',{ascending:false});
+isAdm=!!p.is_admin;SBU=u;
+users[m]={name:p.full_name||m,phone:p.phone||'',city:p.city||'',fav:p.favorites||[],trips:(bk.data||[]).map(function(x){return {id:x.id,n:x.destination,a:x.dest_art,date:x.travel_date,p:x.adults,tier:x.tier,tot:Number(x.total_usd),st:x.status==='cancelled'?1:0}})};
+cur=m;enter();hideAdm()};
+$('login').onsubmit=async function(e){e.preventDefault();
+var r=await SB.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});
+if(r.error)return msg('lm','Pochta yoki parol noto\u02bbg\u02bbri.');await load(r.data.user)};
+$('reg').onsubmit=async function(e){e.preventDefault();
+if($('rp').value!==$('rp2').value)return msg('rm','Parollar mos kelmadi.');
+var r=await SB.auth.signUp({email:$('re').value.trim(),password:$('rp').value,options:{data:{full_name:$('rn').value.trim()}}});
+if(r.error)return msg('rm',r.error.message);
+if(r.data.session)await load(r.data.user);else msg('rm','Pochtangizga tasdiqlash havolasi yuborildi. Havolani bosib, keyin kiring.',1)};
+$('rec').onsubmit=async function(e){e.preventDefault();
+if(!$('rc2').classList.contains('hide')){var p=$('cp').value;
+if(p.length<6)return msg('cm','Parol kamida 6 belgidan iborat bo\u02bblsin.');
+var r=await SB.auth.updateUser({password:p});if(r.error)return msg('cm',r.error.message);
+await SB.auth.signOut();$('rc2').classList.add('hide');$('rc1').classList.remove('hide');
+msg('cm','Parol yangilandi! Endi tizimga kirishingiz mumkin.',1);return}
+var r2=await SB.auth.resetPasswordForEmail($('ce').value.trim(),{redirectTo:location.origin+location.pathname});
+msg('cm',r2.error?r2.error.message:'Tiklash havolasi pochtangizga yuborildi.',!r2.error)};
+SB.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'||recov){recov=true;showF('rec');$('rc1').classList.add('hide');$('rc2').classList.remove('hide');$('rcs').textContent=T('Yangi parol kiriting')}});
+if(!recov)SB.auth.getSession().then(function(r){if(r.data&&r.data.session)load(r.data.session.user)});
+var oo=out;out=function(){SB.auth.signOut();isAdm=false;SBU=null;oo()};$('lo1').onclick=$('lo2').onclick=out;
+var ops=$('ps').onclick;$('ps').onclick=async function(){ops();var u=users[cur];if(u&&SBU)await SB.from('profiles').update({full_name:u.name,phone:u.phone,city:u.city}).eq('id',SBU.id)};
+var obs=$('bf').onsubmit;$('bf').onsubmit=async function(e){var u=users[cur],n0=((u&&u.trips)||[]).length;obs.call(this,e);
+var t=(u&&u.trips)||[];if(t.length>n0){var x=t[t.length-1];
+var r=await SB.from('bookings').insert({id:x.id,user_id:SBU.id,destination:x.n,dest_art:x.a,travel_date:x.date,adults:x.p,tier:x.tier,total_usd:x.tot,status:'confirmed'});
+if(r.error){t.pop();drawTrips();msg('bmsg','Xatolik yuz berdi. Qayta urinib ko\u02bbring.')}}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act="cancel"]');if(b&&SBU)dbq(SB.from('bookings').update({status:'cancelled'}).eq('id',b.dataset.id))});
+var otf=toggleFav;toggleFav=function(n){otf(n);var u=users[cur];if(u&&SBU)dbq(SB.from('profiles').update({favorites:(u.fav||[]).slice()}).eq('id',SBU.id))};
+var okf=$('kf').onsubmit;$('kf').onsubmit=function(e){var a=$('kn').value,b=$('ke').value,c=$('kt').value;okf.call(this,e);dbq(SB.from('messages').insert({name:a,email:b,body:c}))};
+var onb=$('nb').onclick;$('nb').onclick=function(){var v=$('ne').value.trim();onb();if(v.indexOf('@')>0)dbq(SB.from('subscribers').insert({email:v}))};
+var oda=drawAdmin;drawAdmin=function(){oda();if(isAdm)sbAdmin()};
+var sbAdmin=async function(){
+var q=await Promise.all([SB.from('profiles').select('id',{count:'exact',head:true}),SB.from('bookings').select('*').order('created_at',{ascending:false}),SB.from('messages').select('*').order('created_at',{ascending:false}),SB.from('subscribers').select('email',{count:'exact',head:true})]);
+var bk=q[1].data||[],mg=q[2].data||[],rev=0,none='<p class="mut">Hali yo\u02bbq</p>';
+bk.forEach(function(t){if(t.status!=='cancelled')rev+=Number(t.total_usd)});
+$('ast').innerHTML=[[q[0].count||0,'Foydalanuvchilar'],[bk.length,'Band qilishlar'],[price(Math.round(rev)),'Daromad'],[mg.length,'Xabarlar'],[q[3].count||0,'Obunachilar']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+$('abk').innerHTML=bk.map(function(t){return '<div class="arow"><span class="n"><b>'+E(t.id)+'</b></span><span>'+E(t.destination)+'</span><b>'+price(Number(t.total_usd))+'</b><span>'+(t.status==='cancelled'?'Bekor qilindi':'Tasdiqlandi')+'</span></div>'}).join('')||none;
+$('amg').innerHTML=mg.map(function(m){return '<div class="arow"><span class="n"><b>'+E(m.name)+'</b> \u00b7 '+E(m.email)+'<br>'+E(m.body)+'</span></div>'}).join('')||none;tr()};
+}
+if(cur&&users[cur])enter();
+})();
+</script>
+</body>
+</html>
